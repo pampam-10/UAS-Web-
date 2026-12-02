@@ -16,6 +16,23 @@ function h($teks) {
     return htmlspecialchars($teks);
 }
 
+function tgl($tanggal) {
+    $bulan = ['', 'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+    $t = strtotime($tanggal);
+    return date('j', $t) . ' ' . $bulan[(int)date('n', $t)] . ' ' . date('Y', $t);
+}
+
+function chip_status($status) {
+    $daftar = [
+        'open' => ['OPEN', 'rgba(229, 245, 235, 1)', 'text-rgb-22-112-76'],
+        'ada_tawaran' => ['ADA TAWARAN', 'rgba(255, 243, 217, 1)', 'text-rgb-148-97-20'],
+        'disepakati' => ['DISEPAKATI', 'rgba(234, 242, 252, 1)', 'text-rgb-50-107-160'],
+        'selesai' => ['SELESAI', 'rgba(229, 245, 235, 1)', 'text-rgb-22-112-76'],
+        'dibatalkan' => ['DIBATALKAN', 'rgba(252, 235, 235, 1)', 'text-rgb-181-65-65']
+    ];
+    return $daftar[$status];
+}
+
 function simpan_foto($file) {
     if ($file['error'] != 0) {
         return "";
