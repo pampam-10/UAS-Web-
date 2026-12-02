@@ -1,14 +1,12 @@
-
+<?php include '../../koneksi.php'; ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Exported from Figma">
-  <title>Exported Figma Design</title>
+  <title>Daftar - Surpin</title>
   <link href="https://fonts.googleapis.com/css?family=Inter&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../../assets/css/style.css">
 </head>
 <body>
 <div class="03-daftar-otp-229">
@@ -18,6 +16,9 @@
 </div>
 <div class="body-233">
 <div class="frame-234">
+
+<?php if (!isset($_SESSION['id_daftar'])) { ?>
+
 <div class="frame-235">
 <div class="stepper-236">
 <div class="step-current">
@@ -49,50 +50,64 @@
 <p class="text-254"><span class="text-rgb-24-60-56">Buat akun</span></p>
 <p class="text-255"><span class="text-rgb-88-111-107">Isi data diri untuk mulai meminjam dan meminjamkan.</span></p>
 </div>
+<form method="post" action="../../proses/daftar.php" style="display:contents">
 <div class="input">
 <p class="text-257"><span class="text-rgb-24-60-56">Nama lengkap</span></p>
 <div class="field-258">
-<p class="text-259"><span class="text-rgb-88-111-107">Sesuai KTP</span></p>
+<input type="text" name="nama" class="isian" placeholder="Sesuai KTP" required>
 </div>
 </div>
 <div class="input">
 <p class="text-261"><span class="text-rgb-24-60-56">Email</span></p>
 <div class="field-262">
-<p class="text-263"><span class="text-rgb-88-111-107">nama@email.com</span></p>
+<input type="email" name="email" class="isian" placeholder="nama@email.com" required>
 </div>
 </div>
 <div class="input">
 <p class="text-265"><span class="text-rgb-24-60-56">Nomor WhatsApp</span></p>
 <div class="field-266">
-<p class="text-267"><span class="text-rgb-88-111-107">08xxxxxxxxxx</span></p>
+<input type="text" name="no_wa" class="isian" placeholder="08xxxxxxxxxx" required>
+</div>
+</div>
+<div class="input">
+<p class="text-257"><span class="text-rgb-24-60-56">Jenis pengguna</span></p>
+<div class="field-258">
+<select name="jenis" class="isian">
+<option value="mahasiswa">Mahasiswa</option>
+<option value="umum">Umum</option>
+</select>
 </div>
 </div>
 <div class="input">
 <p class="text-269"><span class="text-rgb-24-60-56">Password</span></p>
 <div class="field-270">
-<p class="text-271"><span class="text-rgb-88-111-107">Minimal 8 karakter</span></p>
+<input type="password" name="password" class="isian" placeholder="Minimal 8 karakter" required>
 </div>
 </div>
 <div class="input">
 <p class="text-273"><span class="text-rgb-24-60-56">Konfirmasi password</span></p>
 <div class="field-274">
-<p class="text-275"><span class="text-rgb-88-111-107">Ulangi password</span></p>
+<input type="password" name="konfirmasi" class="isian" placeholder="Ulangi password" required>
 </div>
 </div>
-<div class="button-primary" style="background-color: rgba(13, 128, 117, 1); box-shadow: 0px 3px 8px rgba(13, 115, 102, 0.1599999964237213); border-radius: 10px">
+<button type="submit" class="button-primary" style="border:none;cursor:pointer;background-color: rgba(13, 128, 117, 1); box-shadow: 0px 3px 8px rgba(13, 115, 102, 0.16); border-radius: 10px">
 <p class="text-277"><span class="text-white">Kirim OTP</span></p>
-</div>
+</button>
+</form>
 <div class="frame-278">
 <p class="text-279"><span class="text-rgb-88-111-107">Sudah punya akun?</span></p>
-<p class="text-280"><span class="text-rgb-24-60-56">Masuk</span></p>
+<a href="masuk.php" style="text-decoration:none"><p class="text-280"><span class="text-rgb-24-60-56">Masuk</span></p></a>
 </div>
 </div>
+
+<?php } else { ?>
+
 <div class="frame-281">
 <div class="stepper-282">
 <div class="step-done">
 <div class="frame-284">
 <div class="icon-check-285">
-<img src="images/vector-286.svg" class="vector-286" alt="vector" />
+<img src="../../assets/img/vector-286.svg" class="vector-286" alt="vector" />
 </div>
 </div>
 <p class="text-287"><span class="text-rgb-24-60-56">Data Akun</span></p>
@@ -118,33 +133,24 @@
 </div>
 <div class="frame-300">
 <p class="text-301"><span class="text-rgb-24-60-56">Verifikasi nomor WhatsApp</span></p>
-<p class="text-302"><span class="text-rgb-88-111-107">Kode 6 digit sudah dikirim ke 0812****7890.</span></p>
+<p class="text-302"><span class="text-rgb-88-111-107">Kode simulasi: <?= $_SESSION['otp_demo'] ?></span></p>
 </div>
-<div class="frame-303">
-<div class="frame-304">
-<p class="text-305"><span class="text-rgb-24-60-56">4</span></p>
-</div>
-<div class="frame-306">
-<p class="text-307"><span class="text-rgb-24-60-56">8</span></p>
-</div>
-<div class="frame-308">
-<p class="text-309"><span class="text-rgb-24-60-56">2</span></p>
-</div>
-<div class="frame-310"></div>
-<div class="frame-311"></div>
-<div class="frame-312"></div>
-</div>
-<div class="button-primary" style="background-color: rgba(13, 128, 117, 1); box-shadow: 0px 3px 8px rgba(13, 115, 102, 0.1599999964237213); border-radius: 10px">
+<form method="post" action="../../proses/otp.php" style="display:contents">
+<input type="text" name="otp" maxlength="6" class="isian" placeholder="Masukkan 6 digit kode" style="border:1px solid rgba(220,231,227,1);border-radius:10px;padding:12px" required>
+<button type="submit" class="button-primary" style="border:none;cursor:pointer;background-color: rgba(13, 128, 117, 1); box-shadow: 0px 3px 8px rgba(13, 115, 102, 0.16); border-radius: 10px">
 <p class="text-314"><span class="text-white">Verifikasi</span></p>
-</div>
+</button>
+</form>
 <div class="frame-315">
 <p class="text-316"><span class="text-rgb-88-111-107">Tidak menerima kode?</span></p>
 <p class="text-317"><span class="text-rgb-88-111-107">Kirim ulang (00:59)</span></p>
 </div>
 </div>
-</div>
-</div>
-</div>
 
+<?php } ?>
+
+</div>
+</div>
+</div>
 </body>
 </html>

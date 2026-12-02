@@ -1,7 +1,7 @@
 <?php
 session_start();
 $base = "/UAS-Web-";
-$koneksi = mysqli_connect("localhost:8080", "root", "", "db_surpin");
+$koneksi = mysqli_connect("localhost", "root", "", "db_surpin");
 if (!$koneksi) {
     die("Koneksi gagal: " . mysqli_connect_error());
 }

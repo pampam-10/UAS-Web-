@@ -21126,3 +21126,13 @@ a.prototype-link {
     padding-right: 16px;
   }
 }
+
+.isian {
+  border: none;
+  outline: none;
+  width: 100%;
+  background: transparent;
+  font-family: Inter, sans-serif;
+  font-size: 14px;
+  color: #183c38;
+}
