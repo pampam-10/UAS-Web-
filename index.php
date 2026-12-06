@@ -55,27 +55,27 @@ $akhiran = ['per project' => '', 'per jam' => '/jam', 'per hari' => '/hari'];
 <div class="frame-25">
 <div class="frame-26">
 <div class="icon-shield-27">
-<img src="<?= $base ?>/assets/img/vector-28.svg" class="vector-28" alt="vector" />
-<img src="<?= $base ?>/assets/img/vector-29.svg" class="vector-29" alt="vector" />
+<images src="<?= $base ?>/assets/images/vector-28.svg" class="vector-28" alt="vector" />
+<images src="<?= $base ?>/assets/images/vector-29.svg" class="vector-29" alt="vector" />
 </div>
 <p class="text-30"><span class="text-rgb-24-60-56">Akun terverifikasi KTP</span></p>
 </div>
 <div class="frame-31">
 <div class="icon-shield-32">
-<img src="<?= $base ?>/assets/img/vector-33.svg" class="vector-33" alt="vector" />
-<img src="<?= $base ?>/assets/img/vector-34.svg" class="vector-34" alt="vector" />
+<images src="<?= $base ?>/assets/images/vector-33.svg" class="vector-33" alt="vector" />
+<images src="<?= $base ?>/assets/images/vector-34.svg" class="vector-34" alt="vector" />
 </div>
 <p class="text-35"><span class="text-rgb-24-60-56">Bukti foto setiap serah terima</span></p>
 </div>
 <div class="frame-36">
 <div class="icon-shield-37">
-<img src="<?= $base ?>/assets/img/vector-38.svg" class="vector-38" alt="vector" />
-<img src="<?= $base ?>/assets/img/vector-39.svg" class="vector-39" alt="vector" />
+<images src="<?= $base ?>/assets/images/vector-38.svg" class="vector-38" alt="vector" />
+<images src="<?= $base ?>/assets/images/vector-39.svg" class="vector-39" alt="vector" />
 </div>
 <p class="text-40"><span class="text-rgb-24-60-56">Skor kepercayaan dari riwayat transaksi</span></p>
 </div>
 </div>
-<img src="<?= $base ?>/assets/img/node-41.png" class="node-41" alt="kebersamaan-komunitas-kampus" />
+<images src="<?= $base ?>/assets/images/node-41.png" class="node-41" alt="kebersamaan-komunitas-kampus" />
 </div>
 
 <div class="cara-kerja-42">
@@ -136,15 +136,15 @@ $akhiran = ['per project' => '', 'per jam' => '/jam', 'per hari' => '/hari'];
 <div class="requester-81">
 <div class="avatar" style="background-color: rgba(231, 244, 239, 1)">
 <div class="icon-user-83">
-<img src="<?= $base ?>/assets/img/vector-84.svg" class="vector-84" alt="vector" />
-<img src="<?= $base ?>/assets/img/vector-85.svg" class="vector-85" alt="vector" />
+<images src="<?= $base ?>/assets/images/vector-84.svg" class="vector-84" alt="vector" />
+<images src="<?= $base ?>/assets/images/vector-85.svg" class="vector-85" alt="vector" />
 </div>
 </div>
 <p class="text-86"><span class="text-rgb-24-60-56"><?= h($r['nama_lengkap']) ?></span></p>
 <div class="badge-verified" style="background-color: rgba(229, 245, 235, 1); border: 1px solid rgba(229, 245, 235, 1); border-radius: 20px">
 <div class="icon-shield-88">
-<img src="<?= $base ?>/assets/img/vector-89.svg" class="vector-89" alt="vector" />
-<img src="<?= $base ?>/assets/img/vector-90.svg" class="vector-90" alt="vector" />
+<images src="<?= $base ?>/assets/images/vector-89.svg" class="vector-89" alt="vector" />
+<images src="<?= $base ?>/assets/images/vector-90.svg" class="vector-90" alt="vector" />
 </div>
 <p class="text-91"><span class="text-rgb-24-60-56">Terverifikasi</span></p>
 </div>
@@ -168,7 +168,7 @@ $akhiran = ['per project' => '', 'per jam' => '/jam', 'per hari' => '/hari'];
 <a href="<?= $base ?>/pages/jasa-profil/detail-jasa.php?id=<?= $j['id_jasa'] ?>" style="flex:1 1 0;min-width:0;display:flex;text-decoration:none">
 <div class="card-service" style="border: 1px solid rgba(220, 231, 227, 1); box-shadow: 0px 5px 20px rgba(13, 56, 46, 0.06); border-radius: 16px; overflow:hidden">
 <?php if ($j['sampul'] != "") { ?>
-<img src="<?= $base ?>/uploads/<?= h($j['sampul']) ?>" class="image-placeholder" alt="sampul jasa" style="height:160px;object-fit:cover">
+<images src="<?= $base ?>/uploads/<?= h($j['sampul']) ?>" class="image-placeholder" alt="sampul jasa" style="height:160px;object-fit:cover">
 <?php } else { ?>
 <div class="image-placeholder" style="height:160px;background-color:#e7f4ef"></div>
 <?php } ?>
@@ -178,15 +178,15 @@ $akhiran = ['per project' => '', 'per jam' => '/jam', 'per hari' => '/hari'];
 <p class="text-144"><span class="text-rgb-88-111-107">oleh <?= h($j['nama_lengkap']) ?></span></p>
 <div class="badge-verified" style="background-color: rgba(229, 245, 235, 1); border: 1px solid rgba(229, 245, 235, 1); border-radius: 20px">
 <div class="icon-shield-146">
-<img src="<?= $base ?>/assets/img/vector-147.svg" class="vector-147" alt="vector" />
-<img src="<?= $base ?>/assets/img/vector-148.svg" class="vector-148" alt="vector" />
+<images src="<?= $base ?>/assets/images/vector-147.svg" class="vector-147" alt="vector" />
+<images src="<?= $base ?>/assets/images/vector-148.svg" class="vector-148" alt="vector" />
 </div>
 <p class="text-149"><span class="text-rgb-24-60-56">Terverifikasi</span></p>
 </div>
 </div>
 <div class="rating">
 <div class="icon-star-151">
-<img src="<?= $base ?>/assets/img/vector-152.svg" class="vector-152" alt="vector" />
+<images src="<?= $base ?>/assets/images/vector-152.svg" class="vector-152" alt="vector" />
 </div>
 <p class="text-153"><span class="text-rgb-24-60-56"><?= $j['jml_ulasan'] > 0 ? $j['rata'] : '-' ?></span></p>
 <p class="text-154"><span class="text-rgb-88-111-107">(<?= $j['jml_ulasan'] ?> ulasan)</span></p>

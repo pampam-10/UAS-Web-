@@ -25,7 +25,7 @@ if (!isset($_SESSION['id_daftar']) || !isset($_SESSION['otp_lolos'])) {
 <div class="step-done">
 <div class="frame-326">
 <div class="icon-check-327">
-<img src="../../assets/img/vector-328.svg" class="vector-328" alt="vector" />
+<images src="../../assets/images/vector-328.svg" class="vector-328" alt="vector" />
 </div>
 </div>
 <p class="text-329"><span class="text-rgb-24-60-56">Data Akun</span></p>
@@ -36,7 +36,7 @@ if (!isset($_SESSION['id_daftar']) || !isset($_SESSION['otp_lolos'])) {
 <div class="step-done">
 <div class="frame-333">
 <div class="icon-check-334">
-<img src="../../assets/img/vector-335.svg" class="vector-335" alt="vector" />
+<images src="../../assets/images/vector-335.svg" class="vector-335" alt="vector" />
 </div>
 </div>
 <p class="text-336"><span class="text-rgb-24-60-56">OTP</span></p>
@@ -84,8 +84,8 @@ if (!isset($_SESSION['id_daftar']) || !isset($_SESSION['otp_lolos'])) {
 </div>
 <div class="info-374">
 <div class="icon-shield-375">
-<img src="../../assets/img/vector-376.svg" class="vector-376" alt="vector" />
-<img src="../../assets/img/vector-377.svg" class="vector-377" alt="vector" />
+<images src="../../assets/images/vector-376.svg" class="vector-376" alt="vector" />
+<images src="../../assets/images/vector-377.svg" class="vector-377" alt="vector" />
 </div>
 <p class="text-378"><span class="text-rgb-24-60-56">Foto KTP dan selfie hanya dapat dilihat admin dan dihapus setelah akun disetujui. NIK disimpan dalam bentuk terenkripsi. Verifikasi diperiksa maksimal 1x24 jam.</span></p>
 </div>

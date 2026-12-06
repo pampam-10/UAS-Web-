@@ -78,8 +78,8 @@ function tautan_kat($id_kat) {
 <div class="search">
 <div class="field-972">
 <div class="icon-search-973">
-<img src="<?= $base ?>/assets/img/vector-974.svg" class="vector-974" alt="vector" />
-<img src="<?= $base ?>/assets/img/vector-975.svg" class="vector-975" alt="vector" />
+<images src="<?= $base ?>/assets/images/vector-974.svg" class="vector-974" alt="vector" />
+<images src="<?= $base ?>/assets/images/vector-975.svg" class="vector-975" alt="vector" />
 </div>
 <input type="text" name="cari" value="<?= h($cari) ?>" class="isian" placeholder="Cari jasa, misalnya edit video...">
 </div>
@@ -138,7 +138,7 @@ function tautan_kat($id_kat) {
 <a href="detail-jasa.php?id=<?= $j['id_jasa'] ?>" style="flex:1 1 0;min-width:0;display:flex;text-decoration:none">
 <div class="card-service" style="border: 1px solid rgba(220, 231, 227, 1); box-shadow: 0px 5px 20px rgba(13, 56, 46, 0.055); border-radius: 16px; overflow:hidden">
 <?php if ($j['sampul'] != "") { ?>
-<img src="<?= $base ?>/uploads/<?= h($j['sampul']) ?>" class="image-placeholder" alt="sampul jasa" style="height:160px;object-fit:cover">
+<images src="<?= $base ?>/uploads/<?= h($j['sampul']) ?>" class="image-placeholder" alt="sampul jasa" style="height:160px;object-fit:cover">
 <?php } else { ?>
 <div class="image-placeholder" style="height:160px;background-color:#e7f4ef"></div>
 <?php } ?>
@@ -148,15 +148,15 @@ function tautan_kat($id_kat) {
 <p class="text-1010"><span class="text-rgb-88-111-107">oleh <?= h($j['nama_lengkap']) ?></span></p>
 <div class="badge-verified" style="background-color: rgba(229, 245, 235, 1); border: 1px solid rgba(229, 245, 235, 1); border-radius: 20px">
 <div class="icon-shield-1012">
-<img src="<?= $base ?>/assets/img/vector-1013.svg" class="vector-1013" alt="vector" />
-<img src="<?= $base ?>/assets/img/vector-1014.svg" class="vector-1014" alt="vector" />
+<images src="<?= $base ?>/assets/images/vector-1013.svg" class="vector-1013" alt="vector" />
+<images src="<?= $base ?>/assets/images/vector-1014.svg" class="vector-1014" alt="vector" />
 </div>
 <p class="text-1015"><span class="text-rgb-22-112-76">Terverifikasi</span></p>
 </div>
 </div>
 <div class="rating">
 <div class="icon-star-1017">
-<img src="<?= $base ?>/assets/img/vector-1018.svg" class="vector-1018" alt="vector" />
+<images src="<?= $base ?>/assets/images/vector-1018.svg" class="vector-1018" alt="vector" />
 </div>
 <p class="text-1019"><span class="text-rgb-24-60-56"><?= $j['jml_ulasan'] > 0 ? $j['rata'] : '-' ?></span></p>
 <p class="text-1020"><span class="text-rgb-88-111-107">(<?= $j['jml_ulasan'] ?> ulasan)</span></p>

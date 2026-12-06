@@ -74,8 +74,8 @@ function tautan_hal($nomor) {
 <div class="search">
 <div class="field-409">
 <div class="icon-search-410">
-<img src="<?= $base ?>/assets/img/vector-411.svg" class="vector-411" alt="vector" />
-<img src="<?= $base ?>/assets/img/vector-412.svg" class="vector-412" alt="vector" />
+<images src="<?= $base ?>/assets/images/vector-411.svg" class="vector-411" alt="vector" />
+<images src="<?= $base ?>/assets/images/vector-412.svg" class="vector-412" alt="vector" />
 </div>
 <input type="text" name="cari" value="<?= h($cari) ?>" class="isian" placeholder="Cari nama barang...">
 </div>
@@ -144,15 +144,15 @@ function tautan_hal($nomor) {
 <div class="requester-444">
 <div class="avatar" style="background-color: rgba(231, 244, 239, 1)">
 <div class="icon-user-446">
-<img src="<?= $base ?>/assets/img/vector-447.svg" class="vector-447" alt="vector" />
-<img src="<?= $base ?>/assets/img/vector-448.svg" class="vector-448" alt="vector" />
+<images src="<?= $base ?>/assets/images/vector-447.svg" class="vector-447" alt="vector" />
+<images src="<?= $base ?>/assets/images/vector-448.svg" class="vector-448" alt="vector" />
 </div>
 </div>
 <p class="text-449"><span class="text-rgb-24-60-56"><?= h($r['nama_lengkap']) ?></span></p>
 <div class="badge-verified" style="background-color: rgba(229, 245, 235, 1); border: 1px solid rgba(229, 245, 235, 1); border-radius: 20px">
 <div class="icon-shield-451">
-<img src="<?= $base ?>/assets/img/vector-452.svg" class="vector-452" alt="vector" />
-<img src="<?= $base ?>/assets/img/vector-453.svg" class="vector-453" alt="vector" />
+<images src="<?= $base ?>/assets/images/vector-452.svg" class="vector-452" alt="vector" />
+<images src="<?= $base ?>/assets/images/vector-453.svg" class="vector-453" alt="vector" />
 </div>
 <p class="text-454"><span class="text-rgb-22-112-76">Terverifikasi</span></p>
 </div>

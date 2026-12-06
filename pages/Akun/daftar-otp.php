@@ -107,7 +107,7 @@
 <div class="step-done">
 <div class="frame-284">
 <div class="icon-check-285">
-<img src="../../assets/img/vector-286.svg" class="vector-286" alt="vector" />
+<images src="../../assets/images/vector-286.svg" class="vector-286" alt="vector" />
 </div>
 </div>
 <p class="text-287"><span class="text-rgb-24-60-56">Data Akun</span></p>

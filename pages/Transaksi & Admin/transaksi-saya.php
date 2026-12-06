@@ -57,7 +57,7 @@ function stepper($urutan, $nama, $status) {
             }
         }
         if ($semua || $i < $posisi) {
-            echo '<div class="step-done"><div class="frame-1572"><div class="icon-check-1573"><img src="' . $base . '/assets/img/vector-1574.svg" class="vector-1574" alt="vector" /></div></div><p class="text-1575"><span class="text-rgb-24-60-56">' . $nama[$i] . '</span></p></div>';
+            echo '<div class="step-done"><div class="frame-1572"><div class="icon-check-1573"><images src="' . $base . '/assets/images/vector-1574.svg" class="vector-1574" alt="vector" /></div></div><p class="text-1575"><span class="text-rgb-24-60-56">' . $nama[$i] . '</span></p></div>';
         } elseif ($i == $posisi) {
             echo '<div class="step-current"><div class="frame-1579"><p class="text-1580"><span class="text-rgb-24-60-56">' . ($i + 1) . '</span></p></div><p class="text-1581"><span class="text-rgb-24-60-56">' . $nama[$i] . '</span></p></div>';
         } else {
@@ -194,7 +194,7 @@ $gaya_ringkasan = 'cursor:pointer;font-family:Inter,sans-serif;font-size:14px;co
 <div class="frame-1562">
 <div class="frame-1563">
 <?php if ($p['foto_barang'] != "") { ?>
-<img src="<?= $base ?>/uploads/<?= h($p['foto_barang']) ?>" alt="foto barang" style="width:64px;height:64px;flex:none;object-fit:cover;border-radius:10px">
+<images src="<?= $base ?>/uploads/<?= h($p['foto_barang']) ?>" alt="foto barang" style="width:64px;height:64px;flex:none;object-fit:cover;border-radius:10px">
 <?php } else { ?>
 <div style="width:64px;height:64px;flex:none;background-color:#e7f4ef;border-radius:10px"></div>
 <?php } ?>
@@ -212,15 +212,15 @@ $gaya_ringkasan = 'cursor:pointer;font-family:Inter,sans-serif;font-size:14px;co
 <div class="frame-1600">
 <?php if ($terlambat) { ?>
 <div class="icon-alert-1700">
-<img src="<?= $base ?>/assets/img/vector-1701.svg" class="vector-1701" alt="vector" />
-<img src="<?= $base ?>/assets/img/vector-1702.svg" class="vector-1702" alt="vector" />
-<img src="<?= $base ?>/assets/img/vector-1703.svg" class="vector-1703" alt="vector" />
+<images src="<?= $base ?>/assets/images/vector-1701.svg" class="vector-1701" alt="vector" />
+<images src="<?= $base ?>/assets/images/vector-1702.svg" class="vector-1702" alt="vector" />
+<images src="<?= $base ?>/assets/images/vector-1703.svg" class="vector-1703" alt="vector" />
 </div>
 <p class="text-1604"><span class="text-rgb-24-60-56">Melewati tenggat <?= $hari_telat ?> hari. <?= $tab == 'pinjam' ? 'Keterlambatan tercatat di profilmu dan memengaruhi skor kepercayaan. Segera kembalikan barang.' : h($p['lawan']) . ' belum mengembalikan barang.' ?></span></p>
 <?php } else { ?>
 <div class="icon-clock-1601">
-<img src="<?= $base ?>/assets/img/vector-1602.svg" class="vector-1602" alt="vector" />
-<img src="<?= $base ?>/assets/img/vector-1603.svg" class="vector-1603" alt="vector" />
+<images src="<?= $base ?>/assets/images/vector-1602.svg" class="vector-1602" alt="vector" />
+<images src="<?= $base ?>/assets/images/vector-1603.svg" class="vector-1603" alt="vector" />
 </div>
 <p class="text-1604"><span class="text-rgb-24-60-56"><?= h($teks) ?></span></p>
 <?php } ?>
@@ -292,7 +292,7 @@ $gaya_ringkasan = 'cursor:pointer;font-family:Inter,sans-serif;font-size:14px;co
 <summary style="<?= $gaya_ringkasan ?>">Lihat bukti foto (<?= count($bukti) ?>)</summary>
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
 <?php foreach ($bukti as $b) { ?>
-<a href="<?= $base ?>/uploads/<?= h($b['file_foto']) ?>" target="_blank" title="<?= h($b['jenis']) ?>"><img src="<?= $base ?>/uploads/<?= h($b['file_foto']) ?>" alt="bukti" style="width:96px;height:96px;object-fit:cover;border-radius:8px"></a>
+<a href="<?= $base ?>/uploads/<?= h($b['file_foto']) ?>" target="_blank" title="<?= h($b['jenis']) ?>"><images src="<?= $base ?>/uploads/<?= h($b['file_foto']) ?>" alt="bukti" style="width:96px;height:96px;object-fit:cover;border-radius:8px"></a>
 <?php } ?>
 </div>
 </details>
@@ -324,8 +324,8 @@ $gaya_ringkasan = 'cursor:pointer;font-family:Inter,sans-serif;font-size:14px;co
 
 <div class="frame-1600">
 <div class="icon-clock-1601">
-<img src="<?= $base ?>/assets/img/vector-1602.svg" class="vector-1602" alt="vector" />
-<img src="<?= $base ?>/assets/img/vector-1603.svg" class="vector-1603" alt="vector" />
+<images src="<?= $base ?>/assets/images/vector-1602.svg" class="vector-1602" alt="vector" />
+<images src="<?= $base ?>/assets/images/vector-1603.svg" class="vector-1603" alt="vector" />
 </div>
 <p class="text-1604"><span class="text-rgb-24-60-56"><?= h($teks) ?> Catatan pesanan: <?= h($s['catatan']) ?></span></p>
 </div>

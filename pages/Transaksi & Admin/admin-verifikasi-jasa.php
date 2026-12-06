@@ -143,9 +143,9 @@
 </div>
 <p class="text-1994"><span class="text-rgb-24-60-56">Portofolio (3 file)</span></p>
 <div class="frame-1995">
-<img src="images/image-placeholder-29.png" class="image-placeholder" alt="image-placeholder" />
-<img src="images/image-placeholder-30.png" class="image-placeholder" alt="image-placeholder" />
-<img src="images/image-placeholder-31.png" class="image-placeholder" alt="image-placeholder" />
+<images src="images/image-placeholder-29.png" class="image-placeholder" alt="image-placeholder" />
+<images src="images/image-placeholder-30.png" class="image-placeholder" alt="image-placeholder" />
+<images src="images/image-placeholder-31.png" class="image-placeholder" alt="image-placeholder" />
 </div>
 <div class="frame-1999">
 <div class="frame-2000">

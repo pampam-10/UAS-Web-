@@ -71,8 +71,8 @@ $tampil_modal = isset($_GET['ajukan']) && !$sudah && $terbuka;
 <div class="frame-824">
 <div class="avatar" style="background-color: rgba(231, 244, 239, 1)">
 <div class="icon-user-826">
-<img src="<?= $base ?>/assets/img/vector-827.svg" class="vector-827" alt="vector" />
-<img src="<?= $base ?>/assets/img/vector-828.svg" class="vector-828" alt="vector" />
+<images src="<?= $base ?>/assets/images/vector-827.svg" class="vector-827" alt="vector" />
+<images src="<?= $base ?>/assets/images/vector-828.svg" class="vector-828" alt="vector" />
 </div>
 </div>
 <div class="frame-829">
@@ -80,8 +80,8 @@ $tampil_modal = isset($_GET['ajukan']) && !$sudah && $terbuka;
 <p class="text-831"><span class="text-rgb-24-60-56"><?= h($r['nama_lengkap']) ?></span></p>
 <div class="badge-verified" style="background-color: rgba(229, 245, 235, 1); border: 1px solid rgba(229, 245, 235, 1); border-radius: 20px">
 <div class="icon-shield-833">
-<img src="<?= $base ?>/assets/img/vector-834.svg" class="vector-834" alt="vector" />
-<img src="<?= $base ?>/assets/img/vector-835.svg" class="vector-835" alt="vector" />
+<images src="<?= $base ?>/assets/images/vector-834.svg" class="vector-834" alt="vector" />
+<images src="<?= $base ?>/assets/images/vector-835.svg" class="vector-835" alt="vector" />
 </div>
 <p class="text-836"><span class="text-rgb-22-112-76">Terverifikasi</span></p>
 </div>
@@ -94,8 +94,8 @@ $tampil_modal = isset($_GET['ajukan']) && !$sudah && $terbuka;
 <div class="frame-838">
 <div class="frame-839">
 <div class="icon-shield-840">
-<img src="<?= $base ?>/assets/img/vector-841.svg" class="vector-841" alt="vector" />
-<img src="<?= $base ?>/assets/img/vector-842.svg" class="vector-842" alt="vector" />
+<images src="<?= $base ?>/assets/images/vector-841.svg" class="vector-841" alt="vector" />
+<images src="<?= $base ?>/assets/images/vector-842.svg" class="vector-842" alt="vector" />
 </div>
 <?php if ($sudah) { ?>
 <p class="text-843"><span class="text-rgb-24-60-56">Tawaran terkirim</span></p>
@@ -127,8 +127,8 @@ $tampil_modal = isset($_GET['ajukan']) && !$sudah && $terbuka;
 <p class="text-854"><span class="text-rgb-24-60-56">Ajukan Tawaran</span></p>
 <a href="?id=<?= $id ?>" style="text-decoration:none">
 <div class="icon-x-855">
-<img src="<?= $base ?>/assets/img/vector-856.svg" class="vector-856" alt="vector" />
-<img src="<?= $base ?>/assets/img/vector-857.svg" class="vector-857" alt="vector" />
+<images src="<?= $base ?>/assets/images/vector-856.svg" class="vector-856" alt="vector" />
+<images src="<?= $base ?>/assets/images/vector-857.svg" class="vector-857" alt="vector" />
 </div>
 </a>
 </div>
@@ -155,8 +155,8 @@ $tampil_modal = isset($_GET['ajukan']) && !$sudah && $terbuka;
 </div>
 <div class="info-876">
 <div class="icon-shield-877">
-<img src="<?= $base ?>/assets/img/vector-878.svg" class="vector-878" alt="vector" />
-<img src="<?= $base ?>/assets/img/vector-879.svg" class="vector-879" alt="vector" />
+<images src="<?= $base ?>/assets/images/vector-878.svg" class="vector-878" alt="vector" />
+<images src="<?= $base ?>/assets/images/vector-879.svg" class="vector-879" alt="vector" />
 </div>
 <p class="text-880"><span class="text-rgb-24-60-56">Tawaranmu ditampilkan berdasarkan skor kepercayaan. Nomor WhatsApp baru terlihat setelah tawaran dipilih.</span></p>
 </div>

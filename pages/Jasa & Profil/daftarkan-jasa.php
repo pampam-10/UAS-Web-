@@ -84,8 +84,8 @@ $kategori = mysqli_query($koneksi, "SELECT * FROM kategori WHERE jenis = 'jasa'"
 </div>
 <div class="info-1415">
 <div class="icon-shield-1416">
-<img src="<?= $base ?>/assets/img/vector-1417.svg" class="vector-1417" alt="vector" />
-<img src="<?= $base ?>/assets/img/vector-1418.svg" class="vector-1418" alt="vector" />
+<images src="<?= $base ?>/assets/images/vector-1417.svg" class="vector-1417" alt="vector" />
+<images src="<?= $base ?>/assets/images/vector-1418.svg" class="vector-1418" alt="vector" />
 </div>
 <p class="text-1419"><span class="text-rgb-24-60-56">Jasa aktif setelah portofolio diverifikasi admin (maksimal 1x24 jam). Harga hanya sebagai informasi, pembayaran dilakukan langsung di luar Surpin.</span></p>
 </div>

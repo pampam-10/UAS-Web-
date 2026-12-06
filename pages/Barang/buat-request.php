@@ -71,8 +71,8 @@ $kategori = mysqli_query($koneksi, "SELECT * FROM kategori WHERE jenis = 'barang
 </div>
 <div class="info-936">
 <div class="icon-shield-937">
-<img src="<?= $base ?>/assets/img/vector-938.svg" class="vector-938" alt="vector" />
-<img src="<?= $base ?>/assets/img/vector-939.svg" class="vector-939" alt="vector" />
+<images src="<?= $base ?>/assets/images/vector-938.svg" class="vector-938" alt="vector" />
+<images src="<?= $base ?>/assets/images/vector-939.svg" class="vector-939" alt="vector" />
 </div>
 <p class="text-940"><span class="text-rgb-24-60-56">Request bisa dihapus selama belum ada tawaran yang dipilih. Setelah disepakati, request hanya bisa dibatalkan dengan alasan.</span></p>
 </div>

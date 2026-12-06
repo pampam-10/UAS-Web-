@@ -154,14 +154,14 @@
 <div class="frame-2113">
 <div class="frame-2114">
 <p class="text-2115"><span class="text-rgb-24-60-56">Foto serah terima · 15 Nov 2026 (oleh Diandra)</span></p>
-<img src="images/image-placeholder-32.png" class="image-placeholder" alt="image-placeholder" />
+<images src="images/image-placeholder-32.png" class="image-placeholder" alt="image-placeholder" />
 <div class="node-2117">
 <p class="text-2118"><span class="text-rgb-26-61-56">ILUSTRASI</span></p>
 </div>
 </div>
 <div class="frame-2119">
 <p class="text-2120"><span class="text-rgb-24-60-56">Foto pengembalian · 21 Nov 2026 (oleh Bima)</span></p>
-<img src="images/image-placeholder-33.png" class="image-placeholder" alt="image-placeholder" />
+<images src="images/image-placeholder-33.png" class="image-placeholder" alt="image-placeholder" />
 <div class="node-2122">
 <p class="text-2123"><span class="text-rgb-26-61-56">ILUSTRASI</span></p>
 </div>
