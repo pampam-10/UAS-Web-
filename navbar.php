@@ -15,8 +15,8 @@
 <a href="<?= $base ?>/pages/jasa-profil/profil-pengguna.php" style="text-decoration:none" title="<?= h($_SESSION['nama']) ?>">
 <div class="avatar" style="background-color: rgba(231, 244, 239, 1)">
 <div class="icon-user-397">
-<img src="<?= $base ?>/assets/img/vector-398.svg" class="vector-398" alt="vector" />
-<img src="<?= $base ?>/assets/img/vector-399.svg" class="vector-399" alt="vector" />
+<images src="<?= $base ?>/assets/images/vector-398.svg" class="vector-398" alt="vector" />
+<images src="<?= $base ?>/assets/images/vector-399.svg" class="vector-399" alt="vector" />
 </div>
 </div>
 </a>

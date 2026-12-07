@@ -25,8 +25,8 @@
 </div>
 <div class="avatar" style="background-color: rgba(231, 244, 239, 1)">
 <div class="icon-user-1439">
-<img src="images/vector-1440.svg" class="vector-1440" alt="vector" />
-<img src="images/vector-1441.svg" class="vector-1441" alt="vector" />
+<images src="images/vector-1440.svg" class="vector-1440" alt="vector" />
+<images src="images/vector-1441.svg" class="vector-1441" alt="vector" />
 </div>
 </div>
 </div>
@@ -35,8 +35,8 @@
 <div class="frame-1443">
 <div class="avatar" style="background-color: rgba(231, 244, 239, 1); border-radius: 40px">
 <div class="icon-user-1445">
-<img src="images/vector-1446.svg" class="vector-1446" alt="vector" />
-<img src="images/vector-1447.svg" class="vector-1447" alt="vector" />
+<images src="images/vector-1446.svg" class="vector-1446" alt="vector" />
+<images src="images/vector-1447.svg" class="vector-1447" alt="vector" />
 </div>
 </div>
 <div class="frame-1448">
@@ -44,15 +44,15 @@
 <div class="frame-1450">
 <div class="badge-verified" style="background-color: rgba(229, 245, 235, 1); border: 1px solid rgba(229, 245, 235, 1); border-radius: 20px">
 <div class="icon-shield-1452">
-<img src="images/vector-1453.svg" class="vector-1453" alt="vector" />
-<img src="images/vector-1454.svg" class="vector-1454" alt="vector" />
+<images src="images/vector-1453.svg" class="vector-1453" alt="vector" />
+<images src="images/vector-1454.svg" class="vector-1454" alt="vector" />
 </div>
 <p class="text-1455"><span class="text-rgb-22-112-76">Terverifikasi KTP</span></p>
 </div>
 <div class="badge-mahasiswa" style="background-color: rgba(229, 245, 235, 1); border: 1px solid rgba(229, 245, 235, 1); border-radius: 20px">
 <div class="icon-cap-1457">
-<img src="images/vector-1458.svg" class="vector-1458" alt="vector" />
-<img src="images/vector-1459.svg" class="vector-1459" alt="vector" />
+<images src="images/vector-1458.svg" class="vector-1458" alt="vector" />
+<images src="images/vector-1459.svg" class="vector-1459" alt="vector" />
 </div>
 <p class="text-1460"><span class="text-rgb-22-112-76">Mahasiswa</span></p>
 </div>
@@ -100,8 +100,8 @@
 <div class="review-item" style="border: 1px solid rgba(220, 231, 227, 1)">
 <div class="avatar" style="background-color: rgba(231, 244, 239, 1)">
 <div class="icon-user-1491">
-<img src="images/vector-1492.svg" class="vector-1492" alt="vector" />
-<img src="images/vector-1493.svg" class="vector-1493" alt="vector" />
+<images src="images/vector-1492.svg" class="vector-1492" alt="vector" />
+<images src="images/vector-1493.svg" class="vector-1493" alt="vector" />
 </div>
 </div>
 <div class="frame-1494">
@@ -109,7 +109,7 @@
 <p class="text-1496"><span class="text-rgb-24-60-56">Parel</span></p>
 <div class="rating">
 <div class="icon-star-1498">
-<img src="images/vector-1499.svg" class="vector-1499" alt="vector" />
+<images src="images/vector-1499.svg" class="vector-1499" alt="vector" />
 </div>
 <p class="text-1500"><span class="text-rgb-24-60-56">5.0</span></p>
 <p class="text-1501"></p>
@@ -122,8 +122,8 @@
 <div class="review-item" style="border: 1px solid rgba(220, 231, 227, 1)">
 <div class="avatar" style="background-color: rgba(231, 244, 239, 1)">
 <div class="icon-user-1506">
-<img src="images/vector-1507.svg" class="vector-1507" alt="vector" />
-<img src="images/vector-1508.svg" class="vector-1508" alt="vector" />
+<images src="images/vector-1507.svg" class="vector-1507" alt="vector" />
+<images src="images/vector-1508.svg" class="vector-1508" alt="vector" />
 </div>
 </div>
 <div class="frame-1509">
@@ -131,7 +131,7 @@
 <p class="text-1511"><span class="text-rgb-24-60-56">Salsa</span></p>
 <div class="rating">
 <div class="icon-star-1513">
-<img src="images/vector-1514.svg" class="vector-1514" alt="vector" />
+<images src="images/vector-1514.svg" class="vector-1514" alt="vector" />
 </div>
 <p class="text-1515"><span class="text-rgb-24-60-56">4.5</span></p>
 <p class="text-1516"></p>
@@ -144,8 +144,8 @@
 <div class="review-item" style="border: 1px solid rgba(220, 231, 227, 1)">
 <div class="avatar" style="background-color: rgba(231, 244, 239, 1)">
 <div class="icon-user-1521">
-<img src="images/vector-1522.svg" class="vector-1522" alt="vector" />
-<img src="images/vector-1523.svg" class="vector-1523" alt="vector" />
+<images src="images/vector-1522.svg" class="vector-1522" alt="vector" />
+<images src="images/vector-1523.svg" class="vector-1523" alt="vector" />
 </div>
 </div>
 <div class="frame-1524">
@@ -153,7 +153,7 @@
 <p class="text-1526"><span class="text-rgb-24-60-56">Bima</span></p>
 <div class="rating">
 <div class="icon-star-1528">
-<img src="images/vector-1529.svg" class="vector-1529" alt="vector" />
+<images src="images/vector-1529.svg" class="vector-1529" alt="vector" />
 </div>
 <p class="text-1530"><span class="text-rgb-24-60-56">4.0</span></p>
 <p class="text-1531"></p>

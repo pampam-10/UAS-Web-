@@ -43,8 +43,8 @@
 <div class="search">
 <div class="field-1786">
 <div class="icon-search-1787">
-<img src="images/vector-1788.svg" class="vector-1788" alt="vector" />
-<img src="images/vector-1789.svg" class="vector-1789" alt="vector" />
+<images src="images/vector-1788.svg" class="vector-1788" alt="vector" />
+<images src="images/vector-1789.svg" class="vector-1789" alt="vector" />
 </div>
 <p class="text-1790"><span class="text-rgb-88-111-107">Cari nama atau email...</span></p>
 </div>
@@ -177,14 +177,14 @@
 <div class="frame-1870">
 <div class="frame-1871">
 <p class="text-1872"><span class="text-rgb-24-60-56">Foto KTP</span></p>
-<img src="images/image-placeholder-27.png" class="image-placeholder" alt="image-placeholder" />
+<images src="images/image-placeholder-27.png" class="image-placeholder" alt="image-placeholder" />
 <div class="node-1874">
 <p class="text-1875"><span class="text-rgb-26-61-56">ILUSTRASI</span></p>
 </div>
 </div>
 <div class="frame-1876">
 <p class="text-1877"><span class="text-rgb-24-60-56">Selfie sambil memegang KTP</span></p>
-<img src="images/image-placeholder-28.png" class="image-placeholder" alt="image-placeholder" />
+<images src="images/image-placeholder-28.png" class="image-placeholder" alt="image-placeholder" />
 <div class="node-1879">
 <p class="text-1880"><span class="text-rgb-26-61-56">ILUSTRASI</span></p>
 </div>

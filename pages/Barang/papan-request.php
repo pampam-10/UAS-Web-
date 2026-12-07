@@ -84,9 +84,20 @@ function daftar_halaman($hal, $jumlah) {
 <a href="buat-request.php" class="tombol">Buat Request</a>
 </div>
 
+<<<<<<< HEAD
 <form method="get" class="saring">
 <div class="cari">
 <?= ikon('cari', 18) ?>
+=======
+<div class="frame-407">
+<form method="get" style="display:contents">
+<div class="search">
+<div class="field-409">
+<div class="icon-search-410">
+<images src="<?= $base ?>/assets/images/vector-411.svg" class="vector-411" alt="vector" />
+<images src="<?= $base ?>/assets/images/vector-412.svg" class="vector-412" alt="vector" />
+</div>
+>>>>>>> c5ab660a84314c76b46965d4700302e074c12c27
 <input type="text" name="cari" value="<?= h($cari) ?>" class="isian" placeholder="Cari nama barang...">
 </div>
 <div class="kolom">
@@ -127,10 +138,41 @@ function daftar_halaman($hal, $jumlah) {
 <?php foreach ($daftar as $r) {
     $tujuan = ($r['id_peminta'] == $_SESSION['id_user']) ? 'detail-request-pemilik.php' : 'detail-request-pengguna-lain.php';
 ?>
+<<<<<<< HEAD
 <a href="<?= $tujuan ?>?id=<?= $r['id_request'] ?>" class="kartu-request">
 <div class="kartu-atas">
 <h3><?= h($r['nama_barang']) ?></h3>
 <?= chip_html($r['status']) ?>
+=======
+<a href="<?= $tujuan ?>?id=<?= $r['id_request'] ?>" style="flex:1 1 0;min-width:0;display:flex;text-decoration:none">
+<div class="card-request" style="border: 1px solid rgba(220, 231, 227, 1); box-shadow: 0px 5px 20px rgba(13, 56, 46, 0.055); border-radius: 16px">
+<div class="top-435">
+<p class="text-436"><span class="text-rgb-24-60-56"><?= h($r['nama_barang']) ?></span></p>
+<div class="statuschip" style="background-color: <?= $chip[1] ?>; border: 1px solid <?= $chip[1] ?>">
+<p class="text-438"><span class="<?= $chip[2] ?>"><?= $chip[0] ?></span></p>
+</div>
+</div>
+<p class="text-439"><span class="text-rgb-88-111-107"><?= h($r['deskripsi']) ?></span></p>
+<div class="meta-440">
+<p class="text-441"><span class="text-rgb-88-111-107">Butuh sampai <?= tgl($r['tgl_sampai']) ?></span></p>
+<p class="text-442"><span class="text-rgb-24-60-56"><?= $r['jml'] == 0 ? 'Belum ada tawaran' : $r['jml'] . ' tawaran' ?></span></p>
+</div>
+<div class="divider-443"></div>
+<div class="requester-444">
+<div class="avatar" style="background-color: rgba(231, 244, 239, 1)">
+<div class="icon-user-446">
+<images src="<?= $base ?>/assets/images/vector-447.svg" class="vector-447" alt="vector" />
+<images src="<?= $base ?>/assets/images/vector-448.svg" class="vector-448" alt="vector" />
+</div>
+</div>
+<p class="text-449"><span class="text-rgb-24-60-56"><?= h($r['nama_lengkap']) ?></span></p>
+<div class="badge-verified" style="background-color: rgba(229, 245, 235, 1); border: 1px solid rgba(229, 245, 235, 1); border-radius: 20px">
+<div class="icon-shield-451">
+<images src="<?= $base ?>/assets/images/vector-452.svg" class="vector-452" alt="vector" />
+<images src="<?= $base ?>/assets/images/vector-453.svg" class="vector-453" alt="vector" />
+</div>
+<p class="text-454"><span class="text-rgb-22-112-76">Terverifikasi</span></p>
+>>>>>>> c5ab660a84314c76b46965d4700302e074c12c27
 </div>
 <p class="kartu-deskripsi"><?= h($r['deskripsi']) ?></p>
 <div class="kartu-meta">

@@ -20,7 +20,7 @@ UAS-Web-/
 ├── assets/
 │   ├── css/style.css
 │   ├── js/main.js
-│   ├── img/                # Foto & gambar
+│   ├── images/                # Foto & gambar
 │   └── icons/              # Ikon
 └── data/listing.json       # Data dummy listing
 ```

@@ -51,6 +51,7 @@ $tampil_modal = isset($_GET['ajukan']) && !$sudah && $terbuka;
 <?php if ($r['catatan'] != "") { ?>
 <div class="baris-info"><span>Catatan</span><span><?= h($r['catatan']) ?></span></div>
 <?php } ?>
+<<<<<<< HEAD
 <div class="garis"></div>
 <div class="peminta-besar">
 <span class="avatar"><?= ikon('user', 20) ?></span>
@@ -60,12 +61,43 @@ $tampil_modal = isset($_GET['ajukan']) && !$sudah && $terbuka;
 <span class="lencana"><?= ikon('perisai', 12) ?> Terverifikasi</span>
 </div>
 <span class="kecil">Skor kepercayaan <?= $r['skor_kepercayaan'] ?> · <?= ucfirst($r['jenis_pengguna']) ?></span>
+=======
+<div class="divider-823"></div>
+<div class="frame-824">
+<div class="avatar" style="background-color: rgba(231, 244, 239, 1)">
+<div class="icon-user-826">
+<images src="<?= $base ?>/assets/images/vector-827.svg" class="vector-827" alt="vector" />
+<images src="<?= $base ?>/assets/images/vector-828.svg" class="vector-828" alt="vector" />
+</div>
+</div>
+<div class="frame-829">
+<div class="frame-830">
+<p class="text-831"><span class="text-rgb-24-60-56"><?= h($r['nama_lengkap']) ?></span></p>
+<div class="badge-verified" style="background-color: rgba(229, 245, 235, 1); border: 1px solid rgba(229, 245, 235, 1); border-radius: 20px">
+<div class="icon-shield-833">
+<images src="<?= $base ?>/assets/images/vector-834.svg" class="vector-834" alt="vector" />
+<images src="<?= $base ?>/assets/images/vector-835.svg" class="vector-835" alt="vector" />
+</div>
+<p class="text-836"><span class="text-rgb-22-112-76">Terverifikasi</span></p>
+</div>
+</div>
+<p class="text-837"><span class="text-rgb-88-111-107">Skor kepercayaan <?= $r['skor_kepercayaan'] ?> · <?= ucfirst($r['jenis_pengguna']) ?></span></p>
+>>>>>>> c5ab660a84314c76b46965d4700302e074c12c27
 </div>
 </div>
 </div>
 
+<<<<<<< HEAD
 <div class="kartu kartu-tengah">
 <?= ikon('perisai', 32) ?>
+=======
+<div class="frame-838">
+<div class="frame-839">
+<div class="icon-shield-840">
+<images src="<?= $base ?>/assets/images/vector-841.svg" class="vector-841" alt="vector" />
+<images src="<?= $base ?>/assets/images/vector-842.svg" class="vector-842" alt="vector" />
+</div>
+>>>>>>> c5ab660a84314c76b46965d4700302e074c12c27
 <?php if ($sudah) { ?>
 <h2 class="judul-bagian">Tawaran terkirim</h2>
 <p class="sub">Kamu sudah mengajukan tawaran. Tunggu <?= h($r['nama_lengkap']) ?> memilih tawaran yang paling cocok.</p>
@@ -85,11 +117,22 @@ $tampil_modal = isset($_GET['ajukan']) && !$sudah && $terbuka;
 <?php include '../../layout/footer.php'; ?>
 
 <?php if ($tampil_modal) { ?>
+<<<<<<< HEAD
 <a href="?id=<?= $id ?>" class="lapisan"></a>
 <div class="modal">
 <div class="modal-kepala">
 <h2>Ajukan Tawaran</h2>
 <a href="?id=<?= $id ?>" title="Tutup"><?= ikon('silang', 20) ?></a>
+=======
+<a href="?id=<?= $id ?>" class="overlay-851"></a>
+<div class="modal-ajukan-tawaran-852">
+<div class="frame-853">
+<p class="text-854"><span class="text-rgb-24-60-56">Ajukan Tawaran</span></p>
+<a href="?id=<?= $id ?>" style="text-decoration:none">
+<div class="icon-x-855">
+<images src="<?= $base ?>/assets/images/vector-856.svg" class="vector-856" alt="vector" />
+<images src="<?= $base ?>/assets/images/vector-857.svg" class="vector-857" alt="vector" />
+>>>>>>> c5ab660a84314c76b46965d4700302e074c12c27
 </div>
 <p class="sub">Untuk request: <?= h($r['nama_barang']) ?></p>
 <form method="post" enctype="multipart/form-data" action="<?= $base ?>/proses/tawaran.php" class="form" style="gap:16px">
@@ -115,9 +158,28 @@ $tampil_modal = isset($_GET['ajukan']) && !$sudah && $terbuka;
 <?= ikon('perisai', 18) ?>
 <p>Tawaranmu ditampilkan berdasarkan skor kepercayaan. Nomor WhatsApp baru terlihat setelah tawaran dipilih.</p>
 </div>
+<<<<<<< HEAD
 <div class="tombol-baris">
 <a href="?id=<?= $id ?>" class="tombol tombol-kedua">Batal</a>
 <button type="submit" class="tombol">Kirim Tawaran</button>
+=======
+<div class="info-876">
+<div class="icon-shield-877">
+<images src="<?= $base ?>/assets/images/vector-878.svg" class="vector-878" alt="vector" />
+<images src="<?= $base ?>/assets/images/vector-879.svg" class="vector-879" alt="vector" />
+</div>
+<p class="text-880"><span class="text-rgb-24-60-56">Tawaranmu ditampilkan berdasarkan skor kepercayaan. Nomor WhatsApp baru terlihat setelah tawaran dipilih.</span></p>
+</div>
+<div class="frame-881">
+<a href="?id=<?= $id ?>" style="text-decoration:none">
+<div class="button-secondary" style="border: 1px solid rgba(220, 231, 227, 1); border-radius: 10px">
+<p class="text-883"><span class="text-rgb-24-60-56">Batal</span></p>
+</div>
+</a>
+<button type="submit" class="button-primary" style="border:none;cursor:pointer;background-color: rgba(13, 128, 117, 1); box-shadow: 0px 3px 8px rgba(13, 115, 102, 0.16); border-radius: 10px">
+<p class="text-885"><span class="text-white">Kirim Tawaran</span></p>
+</button>
+>>>>>>> c5ab660a84314c76b46965d4700302e074c12c27
 </div>
 </form>
 </div>

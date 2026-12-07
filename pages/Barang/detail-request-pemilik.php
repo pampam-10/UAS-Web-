@@ -78,8 +78,8 @@ $masih_buka = in_array($r['status'], ['open', 'ada_tawaran']);
 <div class="frame-683">
 <div class="avatar" style="background-color: rgba(231, 244, 239, 1)">
 <div class="icon-user-685">
-<img src="<?= $base ?>/assets/img/vector-686.svg" class="vector-686" alt="vector" />
-<img src="<?= $base ?>/assets/img/vector-687.svg" class="vector-687" alt="vector" />
+<images src="<?= $base ?>/assets/images/vector-686.svg" class="vector-686" alt="vector" />
+<images src="<?= $base ?>/assets/images/vector-687.svg" class="vector-687" alt="vector" />
 </div>
 </div>
 <div class="frame-688">
@@ -87,8 +87,8 @@ $masih_buka = in_array($r['status'], ['open', 'ada_tawaran']);
 <p class="text-690"><span class="text-rgb-24-60-56"><?= h($r['nama_lengkap']) ?></span></p>
 <div class="badge-verified" style="background-color: rgba(229, 245, 235, 1); border: 1px solid rgba(229, 245, 235, 1); border-radius: 20px">
 <div class="icon-shield-692">
-<img src="<?= $base ?>/assets/img/vector-693.svg" class="vector-693" alt="vector" />
-<img src="<?= $base ?>/assets/img/vector-694.svg" class="vector-694" alt="vector" />
+<images src="<?= $base ?>/assets/images/vector-693.svg" class="vector-693" alt="vector" />
+<images src="<?= $base ?>/assets/images/vector-694.svg" class="vector-694" alt="vector" />
 </div>
 <p class="text-695"><span class="text-rgb-22-112-76">Terverifikasi</span></p>
 </div>
@@ -126,22 +126,22 @@ $masih_buka = in_array($r['status'], ['open', 'ada_tawaran']);
 ?>
 <div class="card-offer" style="border: <?= $rekomendasi ? '2px' : '1px' ?> solid rgba(220, 231, 227, 1); box-shadow: 0px 5px 20px rgba(13, 56, 46, 0.055); border-radius: 16px">
 <?php if ($x['foto_barang'] != "") { ?>
-<img src="<?= $base ?>/uploads/<?= h($x['foto_barang']) ?>" alt="foto barang" style="width:96px;height:96px;object-fit:cover;border-radius:10px">
+<images src="<?= $base ?>/uploads/<?= h($x['foto_barang']) ?>" alt="foto barang" style="width:96px;height:96px;object-fit:cover;border-radius:10px">
 <?php } ?>
 <div class="info-708" style="background-color:transparent">
 <div class="frame-709">
 <p class="text-710"><span class="text-rgb-24-60-56"><?= h($x['nama_lengkap']) ?></span></p>
 <div class="badge-verified" style="background-color: rgba(229, 245, 235, 1); border: 1px solid rgba(229, 245, 235, 1); border-radius: 20px">
 <div class="icon-shield-712">
-<img src="<?= $base ?>/assets/img/vector-713.svg" class="vector-713" alt="vector" />
-<img src="<?= $base ?>/assets/img/vector-714.svg" class="vector-714" alt="vector" />
+<images src="<?= $base ?>/assets/images/vector-713.svg" class="vector-713" alt="vector" />
+<images src="<?= $base ?>/assets/images/vector-714.svg" class="vector-714" alt="vector" />
 </div>
 <p class="text-715"><span class="text-rgb-22-112-76">Terverifikasi</span></p>
 </div>
 <?php if ($rekomendasi) { ?>
 <div class="badge-recommended" style="background-color: rgba(13, 128, 117, 1)">
 <div class="icon-star-717">
-<img src="<?= $base ?>/assets/img/vector-718.svg" class="vector-718" alt="vector" />
+<images src="<?= $base ?>/assets/images/vector-718.svg" class="vector-718" alt="vector" />
 </div>
 <p class="text-719"><span class="text-white">Direkomendasikan</span></p>
 </div>
@@ -156,7 +156,7 @@ $masih_buka = in_array($r['status'], ['open', 'ada_tawaran']);
 <p class="text-721"><span class="text-rgb-24-60-56">Skor kepercayaan <?= $x['skor_kepercayaan'] ?></span></p>
 <div class="rating">
 <div class="icon-star-723">
-<img src="<?= $base ?>/assets/img/vector-724.svg" class="vector-724" alt="vector" />
+<images src="<?= $base ?>/assets/images/vector-724.svg" class="vector-724" alt="vector" />
 </div>
 <p class="text-725"><span class="text-rgb-24-60-56"><?= $x['jml_ulasan'] > 0 ? $x['rata'] : '-' ?></span></p>
 <p class="text-726"><span class="text-rgb-88-111-107">(<?= $x['jml_ulasan'] ?> ulasan)</span></p>
@@ -179,8 +179,8 @@ $masih_buka = in_array($r['status'], ['open', 'ada_tawaran']);
 
 <div class="info-776">
 <div class="icon-shield-777">
-<img src="<?= $base ?>/assets/img/vector-778.svg" class="vector-778" alt="vector" />
-<img src="<?= $base ?>/assets/img/vector-779.svg" class="vector-779" alt="vector" />
+<images src="<?= $base ?>/assets/images/vector-778.svg" class="vector-778" alt="vector" />
+<images src="<?= $base ?>/assets/images/vector-779.svg" class="vector-779" alt="vector" />
 </div>
 <p class="text-780"><span class="text-rgb-24-60-56">Setelah kamu memilih satu tawaran, tawaran lain otomatis ditolak dan nomor WhatsApp kedua pihak akan ditampilkan di halaman Transaksi Saya.</span></p>
 </div>
