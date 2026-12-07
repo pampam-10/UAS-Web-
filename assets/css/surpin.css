@@ -30,7 +30,7 @@ body {
 
 h1, h2, h3, h4, p { margin: 0; }
 a { color: inherit; text-decoration: none; }
-img { max-width: 100%; display: block; }
+images { max-width: 100%; display: block; }
 button, input, select, textarea { font-family: inherit; }
 ::placeholder { color: var(--secondary); opacity: 1; }
 
@@ -439,7 +439,7 @@ select.isian {
 
 .galeri-besar { width: 100%; height: 380px; object-fit: cover; border-radius: 8px; background: var(--tint); }
 .galeri-kecil { display: flex; gap: 12px; }
-.galeri-kecil img { flex: 1; min-width: 0; height: 110px; object-fit: cover; border-radius: 8px; }
+.galeri-kecil images { flex: 1; min-width: 0; height: 110px; object-fit: cover; border-radius: 8px; }
 .daftar-centang { display: flex; flex-direction: column; gap: 8px; }
 .daftar-centang div { display: flex; align-items: center; gap: 8px; }
 .daftar-centang .ikon { color: var(--brand); }
