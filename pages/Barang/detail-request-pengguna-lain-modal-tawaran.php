@@ -12,9 +12,8 @@ if ($r['id_peminta'] == $saya) {
     pindah("pages/barang/detail-request-pemilik.php?id=$id");
 }
 
-$chip = chip_status($r['status']);
-$jml = mysqli_fetch_assoc(mysqli_query($koneksi, "SELECT COUNT(*) AS jml FROM tawaran WHERE id_request = $id"));
-$sudah = mysqli_num_rows(mysqli_query($koneksi, "SELECT id_tawaran FROM tawaran WHERE id_request = $id AND id_penawar = $saya")) > 0;
+$jml = jumlah($koneksi, "SELECT COUNT(*) AS jml FROM tawaran WHERE id_request = $id");
+$sudah = jumlah($koneksi, "SELECT COUNT(*) AS jml FROM tawaran WHERE id_request = $id AND id_penawar = $saya") > 0;
 $terbuka = in_array($r['status'], ['open', 'ada_tawaran']);
 $tampil_modal = isset($_GET['ajukan']) && !$sudah && $terbuka;
 ?>
@@ -24,154 +23,114 @@ $tampil_modal = isset($_GET['ajukan']) && !$sudah && $terbuka;
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><?= h($r['nama_barang']) ?> - Surpin</title>
-  <link href="https://fonts.googleapis.com/css?family=Inter&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="<?= $base ?>/assets/css/style.css">
+  <link href="https://fonts.googleapis.com/css?family=Inter:400,500,600,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="<?= $base ?>/assets/css/surpin.css">
 </head>
 <body>
-<div class="node-784">
-<?php include '../../navbar.php'; ?>
-<div class="content-798">
-<div class="frame-799">
-<a href="papan-request.php" style="text-decoration:none"><p class="text-800"><span class="text-rgb-88-111-107">Papan Request</span></p></a>
-<p class="text-801"><span class="text-rgb-88-111-107">/</span></p>
-<p class="text-802"><span class="text-rgb-24-60-56"><?= h($r['nama_barang']) ?></span></p>
-</div>
-<div class="frame-803">
+<div class="halaman">
+<?php include '../../layout/navbar.php'; ?>
+<main class="konten">
 
-<div class="frame-804">
-<div class="statuschip" style="background-color: <?= $chip[1] ?>; border: 1px solid <?= $chip[1] ?>; border-radius: 20px">
-<p class="text-806"><span class="<?= $chip[2] ?>"><?= $chip[0] ?></span></p>
+<div class="jejak">
+<a href="papan-request.php">Papan Request</a>
+<span>/</span>
+<span><?= h($r['nama_barang']) ?></span>
 </div>
-<p class="text-807"><span class="text-rgb-24-60-56"><?= h($r['nama_barang']) ?></span></p>
-<p class="text-808"><span class="text-rgb-24-60-56"><?= h($r['deskripsi']) ?></span></p>
-<div class="divider-810"></div>
-<div class="frame-811">
-<p class="text-812"><span class="text-rgb-88-111-107">Kategori</span></p>
-<p class="text-813"><span class="text-rgb-24-60-56"><?= h($r['nama_kategori']) ?></span></p>
-</div>
-<div class="frame-814">
-<p class="text-815"><span class="text-rgb-88-111-107">Dibutuhkan sampai</span></p>
-<p class="text-816"><span class="text-rgb-24-60-56"><?= tgl($r['tgl_sampai']) ?></span></p>
-</div>
-<div class="frame-817">
-<p class="text-818"><span class="text-rgb-88-111-107">Dipasang</span></p>
-<p class="text-819"><span class="text-rgb-24-60-56"><?= tgl($r['tgl_dipasang']) ?></span></p>
-</div>
-<div class="frame-820">
-<p class="text-821"><span class="text-rgb-88-111-107">Jumlah tawaran</span></p>
-<p class="text-822"><span class="text-rgb-24-60-56"><?= $jml['jml'] ?></span></p>
-</div>
+
+<div class="dua-kolom">
+
+<div class="kartu kartu-detail">
+<div><?= chip_html($r['status']) ?></div>
+<h1 class="judul-kartu-detail"><?= h($r['nama_barang']) ?></h1>
+<p><?= h($r['deskripsi']) ?></p>
+<div class="garis"></div>
+<div class="baris-info"><span>Kategori</span><span><?= h($r['nama_kategori']) ?></span></div>
+<div class="baris-info"><span>Dibutuhkan sampai</span><span><?= tgl($r['tgl_sampai']) ?></span></div>
+<div class="baris-info"><span>Dipasang</span><span><?= tgl($r['tgl_dipasang']) ?></span></div>
+<div class="baris-info"><span>Jumlah tawaran</span><span><?= $jml ?></span></div>
 <?php if ($r['catatan'] != "") { ?>
-<div class="frame-811">
-<p class="text-812"><span class="text-rgb-88-111-107">Catatan</span></p>
-<p class="text-813"><span class="text-rgb-24-60-56"><?= h($r['catatan']) ?></span></p>
-</div>
+<div class="baris-info"><span>Catatan</span><span><?= h($r['catatan']) ?></span></div>
 <?php } ?>
-<div class="divider-823"></div>
-<div class="frame-824">
-<div class="avatar" style="background-color: rgba(231, 244, 239, 1)">
-<div class="icon-user-826">
-<img src="<?= $base ?>/assets/img/vector-827.svg" class="vector-827" alt="vector" />
-<img src="<?= $base ?>/assets/img/vector-828.svg" class="vector-828" alt="vector" />
+<div class="garis"></div>
+<div class="peminta-besar">
+<span class="avatar"><?= ikon('user', 20) ?></span>
+<div class="tumpuk" style="gap:2px">
+<div class="baris-nama">
+<strong><?= h($r['nama_lengkap']) ?></strong>
+<span class="lencana"><?= ikon('perisai', 12) ?> Terverifikasi</span>
 </div>
-</div>
-<div class="frame-829">
-<div class="frame-830">
-<p class="text-831"><span class="text-rgb-24-60-56"><?= h($r['nama_lengkap']) ?></span></p>
-<div class="badge-verified" style="background-color: rgba(229, 245, 235, 1); border: 1px solid rgba(229, 245, 235, 1); border-radius: 20px">
-<div class="icon-shield-833">
-<img src="<?= $base ?>/assets/img/vector-834.svg" class="vector-834" alt="vector" />
-<img src="<?= $base ?>/assets/img/vector-835.svg" class="vector-835" alt="vector" />
-</div>
-<p class="text-836"><span class="text-rgb-22-112-76">Terverifikasi</span></p>
-</div>
-</div>
-<p class="text-837"><span class="text-rgb-88-111-107">Skor kepercayaan <?= $r['skor_kepercayaan'] ?> · <?= ucfirst($r['jenis_pengguna']) ?></span></p>
+<span class="kecil">Skor kepercayaan <?= $r['skor_kepercayaan'] ?> · <?= ucfirst($r['jenis_pengguna']) ?></span>
 </div>
 </div>
 </div>
 
-<div class="frame-838">
-<div class="frame-839">
-<div class="icon-shield-840">
-<img src="<?= $base ?>/assets/img/vector-841.svg" class="vector-841" alt="vector" />
-<img src="<?= $base ?>/assets/img/vector-842.svg" class="vector-842" alt="vector" />
-</div>
+<div class="kartu kartu-tengah">
+<?= ikon('perisai', 32) ?>
 <?php if ($sudah) { ?>
-<p class="text-843"><span class="text-rgb-24-60-56">Tawaran terkirim</span></p>
-<p class="text-844"><span class="text-rgb-88-111-107">Kamu sudah mengajukan tawaran untuk request ini. Tunggu <?= h($r['nama_lengkap']) ?> memilih tawaran.</span></p>
+<h2 class="judul-bagian">Tawaran terkirim</h2>
+<p class="sub">Kamu sudah mengajukan tawaran. Tunggu <?= h($r['nama_lengkap']) ?> memilih tawaran yang paling cocok.</p>
 <?php } elseif (!$terbuka) { ?>
-<p class="text-843"><span class="text-rgb-24-60-56">Request ditutup</span></p>
-<p class="text-844"><span class="text-rgb-88-111-107">Request ini sudah tidak menerima tawaran baru.</span></p>
+<h2 class="judul-bagian">Request ditutup</h2>
+<p class="sub">Request ini sudah tidak menerima tawaran baru.</p>
 <?php } else { ?>
-<p class="text-843"><span class="text-rgb-24-60-56">Punya barang ini?</span></p>
-<p class="text-844"><span class="text-rgb-88-111-107">Ajukan tawaran dengan foto barang. <?= h($r['nama_lengkap']) ?> akan memilih tawaran yang paling cocok.</span></p>
-<a href="?id=<?= $id ?>&ajukan=1" style="text-decoration:none">
-<div class="button-primary" style="background-color: rgba(13, 128, 117, 1); box-shadow: 0px 3px 8px rgba(13, 115, 102, 0.16); border-radius: 10px">
-<p class="text-846"><span class="text-white">Ajukan Tawaran</span></p>
-</div>
-</a>
+<h2 class="judul-bagian">Punya barang ini?</h2>
+<p class="sub">Ajukan tawaran dengan foto barang. <?= h($r['nama_lengkap']) ?> akan memilih tawaran yang paling cocok.</p>
+<a href="?id=<?= $id ?>&ajukan=1" class="tombol">Ajukan Tawaran</a>
 <?php } ?>
-<p class="text-847"><span class="text-rgb-88-111-107"><?= $jml['jml'] ?> orang sudah mengajukan tawaran</span></p>
-</div>
+<p class="kecil"><?= $jml ?> orang sudah mengajukan tawaran</p>
 </div>
 
 </div>
-</div>
-<?php include '../../footer.php'; ?>
+</main>
+<?php include '../../layout/footer.php'; ?>
 
 <?php if ($tampil_modal) { ?>
-<a href="?id=<?= $id ?>" class="overlay-851"></a>
-<div class="modal-ajukan-tawaran-852">
-<div class="frame-853">
-<p class="text-854"><span class="text-rgb-24-60-56">Ajukan Tawaran</span></p>
-<a href="?id=<?= $id ?>" style="text-decoration:none">
-<div class="icon-x-855">
-<img src="<?= $base ?>/assets/img/vector-856.svg" class="vector-856" alt="vector" />
-<img src="<?= $base ?>/assets/img/vector-857.svg" class="vector-857" alt="vector" />
+<a href="?id=<?= $id ?>" class="lapisan"></a>
+<div class="modal">
+<div class="modal-kepala">
+<h2>Ajukan Tawaran</h2>
+<a href="?id=<?= $id ?>" title="Tutup"><?= ikon('silang', 20) ?></a>
 </div>
-</a>
-</div>
-<p class="text-858"><span class="text-rgb-88-111-107">Untuk request: <?= h($r['nama_barang']) ?></span></p>
-<form method="post" enctype="multipart/form-data" action="<?= $base ?>/proses/tawaran.php" style="display:flex;flex-direction:column;gap:16px;width:100%">
+<p class="sub">Untuk request: <?= h($r['nama_barang']) ?></p>
+<form method="post" enctype="multipart/form-data" action="<?= $base ?>/proses/tawaran.php" class="form" style="gap:16px">
 <input type="hidden" name="id_request" value="<?= $id ?>">
-<div class="uploadbox">
-<p class="text-860"><span class="text-rgb-24-60-56">Foto barang</span></p>
-<div class="drop-area-861">
-<input type="file" name="foto" class="isian" accept="image/png,image/jpeg" required>
+<div class="kolom">
+<label>Foto barang</label>
+<label class="unggah-area">
+<input type="file" name="foto" accept="image/png,image/jpeg" required>
+<?= ikon('unggah', 24) ?>
+<span class="unggah-teks">Klik untuk unggah</span>
+<span class="unggah-bantu">JPG atau PNG, maks. 2 MB</span>
+</label>
 </div>
-</div>
-<div class="textarea">
-<p class="text-869"><span class="text-rgb-24-60-56">Catatan</span></p>
-<div class="field-870">
+<div class="kolom">
+<label>Catatan</label>
 <textarea name="catatan" class="isian" placeholder="Kondisi barang, lokasi serah terima, dll."></textarea>
 </div>
-</div>
-<div class="input">
-<p class="text-873"><span class="text-rgb-24-60-56">Usulan tenggat pengembalian</span></p>
-<div class="field-874">
+<div class="kolom">
+<label>Usulan tenggat pengembalian</label>
 <input type="date" name="tenggat_usulan" class="isian" min="<?= date('Y-m-d') ?>" required>
 </div>
+<div class="info biru">
+<?= ikon('perisai', 18) ?>
+<p>Tawaranmu ditampilkan berdasarkan skor kepercayaan. Nomor WhatsApp baru terlihat setelah tawaran dipilih.</p>
 </div>
-<div class="info-876">
-<div class="icon-shield-877">
-<img src="<?= $base ?>/assets/img/vector-878.svg" class="vector-878" alt="vector" />
-<img src="<?= $base ?>/assets/img/vector-879.svg" class="vector-879" alt="vector" />
-</div>
-<p class="text-880"><span class="text-rgb-24-60-56">Tawaranmu ditampilkan berdasarkan skor kepercayaan. Nomor WhatsApp baru terlihat setelah tawaran dipilih.</span></p>
-</div>
-<div class="frame-881">
-<a href="?id=<?= $id ?>" style="text-decoration:none">
-<div class="button-secondary" style="border: 1px solid rgba(220, 231, 227, 1); border-radius: 10px">
-<p class="text-883"><span class="text-rgb-24-60-56">Batal</span></p>
-</div>
-</a>
-<button type="submit" class="button-primary" style="border:none;cursor:pointer;background-color: rgba(13, 128, 117, 1); box-shadow: 0px 3px 8px rgba(13, 115, 102, 0.16); border-radius: 10px">
-<p class="text-885"><span class="text-white">Kirim Tawaran</span></p>
-</button>
+<div class="tombol-baris">
+<a href="?id=<?= $id ?>" class="tombol tombol-kedua">Batal</a>
+<button type="submit" class="tombol">Kirim Tawaran</button>
 </div>
 </form>
 </div>
+<script>
+document.querySelectorAll('.unggah-area input').forEach(function (el) {
+  el.addEventListener('change', function () {
+    var teks = this.parentNode.querySelector('.unggah-teks');
+    if (this.files.length > 0) {
+      teks.textContent = this.files[0].name;
+    }
+  });
+});
+</script>
 <?php } ?>
 
 </div>
