@@ -510,3 +510,25 @@ select.isian {
 }
 .modal-kepala { display: flex; justify-content: space-between; align-items: center; }
 .modal-kepala h2 { font-size: 20px; font-weight: 600; }
+
+.nomor { min-width: 40px; height: 40px; font-weight: 500; }
+.lencana-rekomendasi { background: var(--brand); border-color: var(--brand); }
+.info.biru { background: var(--info-bg); }
+.judul-detail { font-size: 24px; font-weight: 700; }
+.judul-bagian { font-size: 20px; font-weight: 600; }
+.dua-kolom { display: grid; grid-template-columns: 400px 1fr; gap: 24px; align-items: start; }
+.baris-info span:last-child { font-weight: 500; color: var(--ink); }
+.tawaran-foto { background: var(--tint); }
+.nama-tawaran { font-size: 16px; font-weight: 600; }
+.baris-skor { display: flex; align-items: center; gap: 16px; font-size: 13px; }
+.baris-skor strong { font-weight: 600; }
+.kartu-tengah { align-items: center; padding: 48px 32px; text-align: center; }
+.kartu-tengah .ikon { color: var(--brand); }
+.kartu-form { width: 720px; max-width: 100%; }
+.dua-tombol { display: flex; gap: 12px; width: 100%; }
+.dua-tombol > * { flex: 1; min-width: 0; }
+.dua-tombol .tombol { width: 100%; }
+.peminta-besar { display: flex; align-items: center; gap: 10px; }
+.baris-nama { display: flex; align-items: center; gap: 6px; }
+.baris-nama strong { font-weight: 600; }
+.judul-kartu-detail { font-size: 24px; font-weight: 700; }
