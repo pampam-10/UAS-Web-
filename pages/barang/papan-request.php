@@ -2,18 +2,6 @@
 include '../../cek_login.php';
 $menu_aktif = 'request';
 
-// Fungsi hitung jumlah data (dipakai untuk COUNT)
-if (!function_exists('jumlah')) {
-    function jumlah($koneksi, $sql) {
-        $hasil = mysqli_query($koneksi, $sql);
-        if (!$hasil) {
-            return 0;
-        }
-        $baris = mysqli_fetch_assoc($hasil);
-        return (int)$baris['jml'];
-    }
-}
-
 $cari = isset($_GET['cari']) ? trim($_GET['cari']) : '';
 $kat = isset($_GET['kat']) ? (int)$_GET['kat'] : 0;
 $status = isset($_GET['status']) ? $_GET['status'] : '';

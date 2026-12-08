@@ -20,6 +20,9 @@
 <h1 class="judul-kartu">Masuk ke Surpin</h1>
 <p class="sub">Pinjam barang dan jasa dari orang sekitar kampus.</p>
 </div>
+<?php if (isset($_GET['terkirim'])) { ?>
+<div class="info"><?= ikon('centang', 18) ?><p>Data identitas terkirim! Akunmu akan diperiksa admin maksimal 1x24 jam.</p></div>
+<?php } ?>
 <form method="post" action="<?= $base ?>/proses/masuk.php" class="form">
 <div class="kolom">
 <label>Email</label>
