@@ -176,3 +176,4 @@ INSERT INTO tawaran (id_request,id_penawar,foto_barang,catatan,tenggat_usulan,st
 
 INSERT INTO jasa (id_penyedia,id_kategori,nama_jasa,deskripsi,harga_mulai,satuan,estimasi,status) VALUES
 (6,4,'Jasa edit video presentasi','Edit video presentasi tugas, video profil organisasi, atau konten media sosial kampus.',50000,'per project','2-3 hari','aktif');
+--Versi Baru
