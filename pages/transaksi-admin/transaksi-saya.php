@@ -75,7 +75,7 @@ function stepper($urutan, $nama, $status) {
             }
         }
         if ($semua || $i < $posisi) {
-            echo '<div class="step-done"><div class="frame-1572"><div class="icon-check-1573"><img src="' . $base . '/assets/img/vector-1574.svg" class="vector-1574" alt="vector" /></div></div><p class="text-1575"><span class="text-rgb-24-60-56">' . $nama[$i] . '</span></p></div>';
+            echo '<div class="step-done"><div class="frame-1572"><div class="icon-check-1573"><img src="' . $base . '/assets/images/vector-1574.svg" class="vector-1574" alt="vector" /></div></div><p class="text-1575"><span class="text-rgb-24-60-56">' . $nama[$i] . '</span></p></div>';
         } elseif ($i == $posisi) {
             echo '<div class="step-current"><div class="frame-1579"><p class="text-1580"><span class="text-rgb-24-60-56">' . ($i + 1) . '</span></p></div><p class="text-1581"><span class="text-rgb-24-60-56">' . $nama[$i] . '</span></p></div>';
         } else {
@@ -167,7 +167,7 @@ $gaya_ringkasan = 'cursor:pointer;font-family:Inter,sans-serif;font-size:14px;co
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Transaksi Saya - Surpin</title>
   <link href="https://fonts.googleapis.com/css?family=Inter&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="<?= $base ?>/assets/css/style.css">
+  <link rel="stylesheet" href="<?= $base ?>/assets/css/surpin.css">
 </head>
 <body>
 <div class="13-transaksi-saya-1537">
@@ -243,15 +243,15 @@ $gaya_ringkasan = 'cursor:pointer;font-family:Inter,sans-serif;font-size:14px;co
 <div class="frame-1600">
 <?php if ($terlambat) { ?>
 <div class="icon-alert-1700">
-<img src="<?= $base ?>/assets/img/vector-1701.svg" class="vector-1701" alt="vector" />
-<img src="<?= $base ?>/assets/img/vector-1702.svg" class="vector-1702" alt="vector" />
-<img src="<?= $base ?>/assets/img/vector-1703.svg" class="vector-1703" alt="vector" />
+<img src="<?= $base ?>/assets/images/vector-1701.svg" class="vector-1701" alt="vector" />
+<img src="<?= $base ?>/assets/images/vector-1702.svg" class="vector-1702" alt="vector" />
+<img src="<?= $base ?>/assets/images/vector-1703.svg" class="vector-1703" alt="vector" />
 </div>
 <p class="text-1604"><span class="text-rgb-24-60-56">Melewati tenggat <?= $hari_telat ?> hari. <?= $tab == 'pinjam' ? 'Keterlambatan tercatat di profilmu dan memengaruhi skor kepercayaan. Segera kembalikan barang.' : h($p['lawan']) . ' belum mengembalikan barang.' ?></span></p>
 <?php } else { ?>
 <div class="icon-clock-1601">
-<img src="<?= $base ?>/assets/img/vector-1602.svg" class="vector-1602" alt="vector" />
-<img src="<?= $base ?>/assets/img/vector-1603.svg" class="vector-1603" alt="vector" />
+<img src="<?= $base ?>/assets/images/vector-1602.svg" class="vector-1602" alt="vector" />
+<img src="<?= $base ?>/assets/images/vector-1603.svg" class="vector-1603" alt="vector" />
 </div>
 <p class="text-1604"><span class="text-rgb-24-60-56"><?= $teks ?></span></p>
 <?php } ?>
@@ -355,8 +355,8 @@ $gaya_ringkasan = 'cursor:pointer;font-family:Inter,sans-serif;font-size:14px;co
 
 <div class="frame-1600">
 <div class="icon-clock-1601">
-<img src="<?= $base ?>/assets/img/vector-1602.svg" class="vector-1602" alt="vector" />
-<img src="<?= $base ?>/assets/img/vector-1603.svg" class="vector-1603" alt="vector" />
+<img src="<?= $base ?>/assets/images/vector-1602.svg" class="vector-1602" alt="vector" />
+<img src="<?= $base ?>/assets/images/vector-1603.svg" class="vector-1603" alt="vector" />
 </div>
 <p class="text-1604"><span class="text-rgb-24-60-56"><?= h($teks) ?> Catatan pesanan: <?= h($s['catatan']) ?></span></p>
 </div>

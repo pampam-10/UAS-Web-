@@ -89,7 +89,7 @@ $gaya_foto = 'width:100%;height:190px;object-fit:cover;border-radius:8px';
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Verifikasi Akun - Surpin Admin</title>
   <link href="https://fonts.googleapis.com/css?family=Inter&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="<?= $base ?>/assets/css/style.css">
+  <link rel="stylesheet" href="<?= $base ?>/assets/css/surpin.css">
 </head>
 <body>
 <div class="node-1764">
@@ -127,8 +127,8 @@ menu_admin('admin-laporan-sengketa.php', 'Laporan &amp; Sengketa (' . $jml_lapor
 <div class="search">
 <div class="field-1786">
 <div class="icon-search-1787">
-<img src="<?= $base ?>/assets/img/vector-1788.svg" class="vector-1788" alt="vector" />
-<img src="<?= $base ?>/assets/img/vector-1789.svg" class="vector-1789" alt="vector" />
+<img src="<?= $base ?>/assets/images/vector-1788.svg" class="vector-1788" alt="vector" />
+<img src="<?= $base ?>/assets/images/vector-1789.svg" class="vector-1789" alt="vector" />
 </div>
 <input type="text" name="cari" value="<?= h($cari) ?>" class="isian" placeholder="Cari nama atau email...">
 </div>
