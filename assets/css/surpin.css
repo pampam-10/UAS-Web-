@@ -532,3 +532,49 @@ select.isian {
 .baris-nama { display: flex; align-items: center; gap: 6px; }
 .baris-nama strong { font-weight: 600; }
 .judul-kartu-detail { font-size: 24px; font-weight: 700; }
+
+.chip-pilih { padding: 4px 10px; }
+.lencana { color: var(--success); }
+.kartu-request .lencana, .kartu-jasa .lencana { color: var(--ink); }
+.saring-jasa .kolom { width: 220px; }
+.kolom-utama { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+.galeri-besar { height: 380px; }
+.galeri-kecil { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.galeri-kecil img { width: 100%; height: 110px; object-fit: cover; border-radius: 8px; }
+.judul-seksi { font-size: 18px; font-weight: 600; }
+.blok-judul-jasa { display: flex; flex-direction: column; gap: 10px; }
+.baris-meta-jasa { display: flex; align-items: center; gap: 12px; }
+.stat-dua { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; }
+.stat-kotak { display: flex; flex-direction: column; gap: 4px; padding: 20px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+.stat-kotak span { font-size: 13px; color: var(--secondary); }
+.stat-kotak strong { font-size: 24px; font-weight: 700; }
+.baris-ulasan strong { font-weight: 600; }
+.profil-kepala { display: flex; align-items: center; gap: 20px; padding: 24px; background: var(--tint); border: 1px solid var(--border); border-radius: 18px; box-shadow: 0 5px 20px rgba(13, 56, 46, 0.05); }
+.profil-info { display: flex; flex: 1; flex-direction: column; gap: 8px; min-width: 0; }
+.profil-nama { font-size: 24px; font-weight: 700; }
+.statistik-4 { grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.kartu-stat { display: flex; flex-direction: column; gap: 4px; padding: 20px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 5px 20px rgba(13, 56, 46, 0.05); }
+.kartu-stat span { font-size: 13px; color: var(--secondary); }
+.kartu-stat strong { font-size: 24px; font-weight: 700; }
+.kartu-stat small { font-size: 12px; color: var(--secondary); }
+
+.transaksi-foto { border-radius: 8px; }
+.kartu-transaksi { gap: 20px; box-shadow: 0 5px 20px rgba(13, 56, 46, 0.05); }
+.banner-aksi { display: flex; align-items: center; gap: 16px; padding: 12px 16px; background: var(--info-bg); border-radius: 8px; }
+.banner-aksi p { flex: 1; min-width: 0; }
+.banner-aksi .ikon { color: var(--ink); }
+.banner-bahaya { background: var(--danger-bg); }
+.banner-bahaya .ikon { color: var(--danger); }
+.form-sebaris { display: flex; align-items: center; gap: 12px; }
+.form-sebaris .isian { width: 260px; }
+.bukti summary { cursor: pointer; font-weight: 600; text-decoration: underline; }
+.bukti .baris-foto { margin-top: 12px; gap: 8px; }
+.bukti img { width: 96px; height: 96px; object-fit: cover; border-radius: 8px; }
+.kepala-admin { display: flex; justify-content: space-between; align-items: flex-end; }
+.kepala-admin .cari { flex: none; width: 320px; }
+.statistik { gap: 24px; }
+.k-akun { grid-template-columns: 240px 180px 180px 180px 1fr; }
+.detail-tiga { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.kolom-info { display: flex; flex-direction: column; gap: 12px; }
+.foto-bukti { width: 100%; height: 190px; border-radius: 8px; object-fit: cover; background: var(--tint); }
+.judul-panel { font-size: 18px; font-weight: 600; }
