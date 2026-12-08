@@ -16,6 +16,11 @@ function h($teks) {
     return htmlspecialchars($teks);
 }
 
+function jumlah($koneksi, $sql) {
+    $hasil = mysqli_fetch_assoc(mysqli_query($koneksi, $sql));
+    return (int)$hasil['jml'];
+}
+
 function tgl($tanggal) {
     $bulan = ['', 'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
     $t = strtotime($tanggal);
