@@ -161,18 +161,16 @@ function chip_laporan($status, $jenis) {
 <p>Keputusan admin: <strong><?= h($l['keputusan']) ?></strong>. <?= h($l['catatan_admin']) ?></p>
 </div>
 <?php } else { ?>
-<form method="post" action="<?= $base ?>/proses/admin.php" class="form" style="gap:20px">
-<input type="hidden" name="jenis" value="laporan">
-<input type="hidden" name="id" value="<?= $l['id_laporan'] ?>">
-<input type="hidden" name="tab" value="<?= $tab ?>">
+<form method="post" action="<?= $base ?>/proses/admin_laporan.php" class="form" style="gap:20px">
+<input type="hidden" name="id_laporan" value="<?= $l['id_laporan'] ?>">
 <div class="kolom">
 <label>Catatan keputusan admin</label>
-<textarea name="alasan" class="isian" placeholder="Tulis hasil peninjauan dan keputusan"></textarea>
+<textarea name="catatan_admin" class="isian" placeholder="Tulis hasil peninjauan dan keputusan" required></textarea>
 </div>
 <div class="tombol-baris">
-<button type="submit" name="aksi" value="selesaikan" class="tombol tombol-kedua">Selesaikan</button>
-<button type="submit" name="aksi" value="peringatan" class="tombol tombol-kedua">Beri Peringatan</button>
-<button type="submit" name="aksi" value="blokir" class="tombol tombol-bahaya" onclick="return confirm('Blokir akun terlapor?')">Blokir Akun</button>
+<button type="submit" name="keputusan" value="selesaikan" class="tombol tombol-kedua">Selesaikan</button>
+<button type="submit" name="keputusan" value="peringatan" class="tombol tombol-kedua">Beri Peringatan</button>
+<button type="submit" name="keputusan" value="blokir" class="tombol tombol-bahaya" onclick="return confirm('Blokir akun terlapor?')">Blokir Akun</button>
 </div>
 </form>
 <?php } ?>
