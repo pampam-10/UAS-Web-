@@ -57,7 +57,7 @@ $gaya_setuju = 'border:none;cursor:pointer;background-color: rgba(13, 128, 117, 
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Verifikasi Jasa - Surpin Admin</title>
   <link href="https://fonts.googleapis.com/css?family=Inter&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="<?= $base ?>/assets/css/style.css">
+  <link rel="stylesheet" href="<?= $base ?>/assets/css/surpin.css">
 </head>
 <body>
 <div class="node-1909">
