@@ -51,7 +51,7 @@ $kategori = mysqli_query($koneksi, "SELECT * FROM kategori WHERE jenis = 'jasa'"
 <div class="kolom-dua">
 <div class="kolom">
 <label>Harga mulai dari</label>
-<input type="number" name="harga_mulai" min="0" class="isian" placeholder="Contoh: 50000" required>
+<input type="number" name="harga_mulai" min="0" class="isian" placeholder="Rp 50.000" required>
 </div>
 <div class="kolom">
 <label>Satuan harga</label>

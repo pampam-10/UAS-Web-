@@ -119,11 +119,11 @@ function chip_laporan($status, $jenis) {
 </div>
 
 <?php if ($pj) { ?>
-<div class="baris-foto">
+<div class="foto-sengketa-grid">
 <div class="kolom">
 <label>Foto serah terima<?= $serah ? ' · ' . tgl($serah['tgl_unggah']) : '' ?></label>
 <?php if ($serah) { ?>
-<a href="<?= $base ?>/uploads/<?= h($serah['file_foto']) ?>" target="_blank"><img src="<?= $base ?>/uploads/<?= h($serah['file_foto']) ?>" class="foto-bukti" style="width:346px" alt="serah terima"></a>
+<a href="<?= $base ?>/uploads/<?= h($serah['file_foto']) ?>" target="_blank"><img src="<?= $base ?>/uploads/<?= h($serah['file_foto']) ?>" class="foto-bukti" alt="serah terima"></a>
 <?php } else { ?>
 <span class="sub">Belum ada foto.</span>
 <?php } ?>
@@ -131,7 +131,7 @@ function chip_laporan($status, $jenis) {
 <div class="kolom">
 <label>Foto pengembalian<?= $kembali ? ' · ' . tgl($kembali['tgl_unggah']) : '' ?></label>
 <?php if ($kembali) { ?>
-<a href="<?= $base ?>/uploads/<?= h($kembali['file_foto']) ?>" target="_blank"><img src="<?= $base ?>/uploads/<?= h($kembali['file_foto']) ?>" class="foto-bukti" style="width:346px" alt="pengembalian"></a>
+<a href="<?= $base ?>/uploads/<?= h($kembali['file_foto']) ?>" target="_blank"><img src="<?= $base ?>/uploads/<?= h($kembali['file_foto']) ?>" class="foto-bukti" alt="pengembalian"></a>
 <?php } else { ?>
 <span class="sub">Belum ada foto.</span>
 <?php } ?>
@@ -139,7 +139,7 @@ function chip_laporan($status, $jenis) {
 </div>
 <?php } ?>
 
-<div class="detail-tiga" style="grid-template-columns:2fr 1fr">
+<div class="detail-tiga" style="grid-template-columns:1fr 1fr">
 <div class="kolom">
 <label>Isi <?= $l['jenis'] == 'sengketa' ? 'komplain' : 'laporan' ?></label>
 <p><?= h($l['alasan']) ?></p>

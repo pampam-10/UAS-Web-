@@ -4,7 +4,9 @@ $menu_aktif = 'request';
 $id = (int)$_GET['id'];
 $saya = (int)$_SESSION['id_user'];
 
-$r = mysqli_fetch_assoc(mysqli_query($koneksi, "SELECT r.*, k.nama_kategori, u.nama_lengkap FROM request r JOIN users u ON r.id_peminta = u.id_user JOIN kategori k ON r.id_kategori = k.id_kategori WHERE r.id_request = $id"));
+$r = mysqli_fetch_assoc(mysqli_query($koneksi, "SELECT r.*, k.nama_kategori, u.nama_lengkap,
+  (SELECT foto_barang FROM tawaran WHERE id_request = r.id_request AND foto_barang <> '' ORDER BY (status = 'dipilih') DESC, id_tawaran ASC LIMIT 1) AS foto_barang
+  FROM request r JOIN users u ON r.id_peminta = u.id_user JOIN kategori k ON r.id_kategori = k.id_kategori WHERE r.id_request = $id"));
 if (!$r) {
     die("Request tidak ditemukan");
 }
@@ -49,7 +51,12 @@ $masih_buka = in_array($r['status'], ['open', 'ada_tawaran']);
 <div class="kartu kartu-detail">
 <div><?= chip_html($r['status']) ?></div>
 <h1 class="judul-kartu-detail"><?= h($r['nama_barang']) ?></h1>
-<p><?= h($r['deskripsi']) ?></p>
+<p style="line-height:1.5"><?= h($r['deskripsi']) ?></p>
+<?php if (!empty($r['foto_barang'])) { ?>
+<img src="<?= $base ?>/uploads/<?= h($r['foto_barang']) ?>" class="detail-foto" alt="<?= h($r['nama_barang']) ?>">
+<?php } else { ?>
+<div class="detail-foto sampul-kosong"><?= ikon('gambar', 36) ?></div>
+<?php } ?>
 <div class="garis"></div>
 <div class="baris-info"><span>Kategori</span><span><?= h($r['nama_kategori']) ?></span></div>
 <div class="baris-info"><span>Dibutuhkan sampai</span><span><?= tgl($r['tgl_sampai']) ?></span></div>
@@ -124,7 +131,7 @@ $masih_buka = in_array($r['status'], ['open', 'ada_tawaran']);
 </div>
 <span class="kecil"><?= $x['jml_selesai'] ?> transaksi selesai · <?= $x['jumlah_terlambat'] == 0 ? 'tidak pernah terlambat' : $x['jumlah_terlambat'] . ' kali terlambat' ?></span>
 </div>
-<p class="kartu-deskripsi" style="color:var(--ink)"><?= h($x['catatan']) ?></p>
+<p class="tawaran-catatan"><?= h($x['catatan']) ?></p>
 <span class="kecil">Usulan tenggat: <?= tgl($x['tenggat_usulan']) ?></span>
 </div>
 <?php if ($masih_buka && $x['status'] == 'diajukan') { ?>

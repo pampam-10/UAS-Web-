@@ -35,6 +35,11 @@ if ($aksi == 'serahkan' && $p['id_pemilik'] == $saya && $p['status'] == 'disepak
     mysqli_query($koneksi, "UPDATE peminjaman SET status='selesai' WHERE id_peminjaman = $id");
     mysqli_query($koneksi, "UPDATE users SET skor_kepercayaan = skor_kepercayaan + 5 WHERE id_user = $id_peminjam");
     $jenis = 'lainnya';
+} elseif ($aksi == 'bukti' && in_array($p['status'], ['disepakati', 'diserahkan', 'dipinjam', 'dikembalikan'])) {
+    if ($foto == "") {
+        die("Foto bukti wajib dipilih");
+    }
+    $jenis = 'lainnya';
 } else {
     die("Aksi tidak valid");
 }
