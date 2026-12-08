@@ -23,7 +23,9 @@ while ($f = mysqli_fetch_assoc($po)) {
     $foto[] = $f['file_portofolio'];
 }
 
-$ulasan = mysqli_query($koneksi, "SELECT l.*, p.nama_lengkap FROM ulasan l JOIN users p ON l.id_pemberi = p.id_user WHERE l.id_penerima = " . (int)$j['id_penyedia'] . " ORDER BY l.tgl_ulasan DESC LIMIT 5");
+$semua = isset($_GET['semua']);
+$batas = $semua ? "" : "LIMIT 3";
+$ulasan = mysqli_query($koneksi, "SELECT l.*, p.nama_lengkap FROM ulasan l JOIN users p ON l.id_pemberi = p.id_user WHERE l.id_penerima = " . (int)$j['id_penyedia'] . " ORDER BY l.tgl_ulasan DESC $batas");
 
 $akhiran = ['per project' => '', 'per jam' => '/jam', 'per hari' => '/hari'];
 ?>
@@ -33,199 +35,140 @@ $akhiran = ['per project' => '', 'per jam' => '/jam', 'per hari' => '/hari'];
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><?= h($j['nama_jasa']) ?> - Surpin</title>
-  <link href="https://fonts.googleapis.com/css?family=Inter&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="<?= $base ?>/assets/css/style.css">
+  <link href="https://fonts.googleapis.com/css?family=Inter:400,500,600,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="<?= $base ?>/assets/css/surpin.css">
 </head>
 <body>
-<div class="10-detail-jasa-1190">
-<?php include '../../navbar.php'; ?>
-<div class="content-1204">
-<div class="frame-1205">
-<a href="katalog-jasa.php" style="text-decoration:none"><p class="text-1206"><span class="text-rgb-88-111-107">Katalog Jasa</span></p></a>
-<p class="text-1207"><span class="text-rgb-88-111-107">/</span></p>
-<a href="katalog-jasa.php?kat=<?= $j['id_kategori'] ?>" style="text-decoration:none"><p class="text-1208"><span class="text-rgb-88-111-107"><?= h($j['nama_kategori']) ?></span></p></a>
-<p class="text-1209"><span class="text-rgb-88-111-107">/</span></p>
-<p class="text-1210"><span class="text-rgb-24-60-56"><?= h($j['nama_jasa']) ?></span></p>
-</div>
-<div class="frame-1211">
+<div class="halaman">
+<?php include '../../layout/navbar.php'; ?>
+<main class="konten">
 
-<div class="frame-1212">
+<div class="jejak">
+<a href="katalog-jasa.php">Katalog Jasa</a>
+<span>/</span>
+<a href="katalog-jasa.php?kat=<?= $j['id_kategori'] ?>"><?= h($j['nama_kategori']) ?></a>
+<span>/</span>
+<span><?= h($j['nama_jasa']) ?></span>
+</div>
+
+<div class="utama-samping">
+
+<div class="kolom-utama">
 <?php if (count($foto) > 0) { ?>
-<images src="<?= $base ?>/uploads/<?= h($foto[0]) ?>" class="image-placeholder" alt="portofolio" style="height:320px;object-fit:cover;border-radius:12px">
+<img src="<?= $base ?>/uploads/<?= h($foto[0]) ?>" class="galeri-besar" alt="portofolio">
 <?php } else { ?>
-<div class="image-placeholder" style="height:320px;background-color:#e7f4ef;border-radius:12px"></div>
+<div class="galeri-besar sampul-kosong"><?= ikon('gambar', 32) ?></div>
 <?php } ?>
 <?php if (count($foto) > 1) { ?>
-<div class="frame-1214">
+<div class="galeri-kecil">
 <?php foreach (array_slice($foto, 1, 4) as $nama_foto) { ?>
-<images src="<?= $base ?>/uploads/<?= h($nama_foto) ?>" class="image-placeholder" alt="portofolio" style="flex:1;min-width:0;height:80px;object-fit:cover;border-radius:8px">
+<img src="<?= $base ?>/uploads/<?= h($nama_foto) ?>" alt="portofolio">
 <?php } ?>
 </div>
 <?php } ?>
-<div class="frame-1219">
-<p class="text-1220"><span class="text-rgb-24-60-56"><?= h($j['nama_jasa']) ?></span></p>
-<div class="frame-1221">
+
+<div class="blok-judul-jasa">
+<h1 class="judul-halaman"><?= h($j['nama_jasa']) ?></h1>
+<div class="baris-meta-jasa">
 <div class="rating">
-<div class="icon-star-1223">
-<images src="<?= $base ?>/assets/images/vector-1224.svg" class="vector-1224" alt="vector" />
+<?= ikon('bintang', 16) ?>
+<strong><?= $j['jml_ulasan'] > 0 ? $j['rata'] : '-' ?></strong>
+<span>(<?= $j['jml_ulasan'] ?> ulasan)</span>
 </div>
-<p class="text-1225"><span class="text-rgb-24-60-56"><?= $j['jml_ulasan'] > 0 ? $j['rata'] : '-' ?></span></p>
-<p class="text-1226"><span class="text-rgb-88-111-107">(<?= $j['jml_ulasan'] ?> ulasan)</span></p>
-</div>
-<div class="badge-verified" style="background-color: rgba(229, 245, 235, 1); border: 1px solid rgba(229, 245, 235, 1); border-radius: 20px">
-<div class="icon-shield-1228">
-<images src="<?= $base ?>/assets/images/vector-1229.svg" class="vector-1229" alt="vector" />
-<images src="<?= $base ?>/assets/images/vector-1230.svg" class="vector-1230" alt="vector" />
-</div>
-<p class="text-1231"><span class="text-rgb-22-112-76"><?= $j['status'] == 'aktif' ? 'Jasa terverifikasi' : 'Menunggu verifikasi' ?></span></p>
-</div>
-<div class="statuschip" style="background-color: rgba(229, 245, 235, 1); border: 1px solid rgba(229, 245, 235, 1); border-radius: 20px">
-<p class="text-1233"><span class="text-rgb-22-112-76"><?= h($j['nama_kategori']) ?></span></p>
+<?php if ($j['status'] == 'aktif') { ?>
+<span class="lencana"><?= ikon('perisai', 12) ?> Jasa terverifikasi</span>
+<?php } else { ?>
+<span class="chip chip-kuning">MENUNGGU VERIFIKASI</span>
+<?php } ?>
+<span class="chip chip-hijau"><?= h($j['nama_kategori']) ?></span>
 </div>
 </div>
+
+<div class="garis"></div>
+<h2 class="judul-seksi">Deskripsi</h2>
+<p><?= nl2br(h($j['deskripsi'])) ?></p>
+
+<h2 class="judul-seksi">Yang kamu dapat</h2>
+<div class="daftar-centang">
+<div><?= ikon('centang', 16) ?> <span>Estimasi pengerjaan <?= h($j['estimasi']) ?></span></div>
+<div><?= ikon('centang', 16) ?> <span>Harga mulai Rp<?= number_format($j['harga_mulai'], 0, ',', '.') ?> <?= h($j['satuan']) ?></span></div>
+<div><?= ikon('centang', 16) ?> <span>Pembayaran langsung dengan penyedia</span></div>
 </div>
-<div class="divider-1234"></div>
-<p class="text-1235"><span class="text-rgb-24-60-56">Deskripsi</span></p>
-<p class="text-1236"><span class="text-rgb-24-60-56"><?= nl2br(h($j['deskripsi'])) ?></span></p>
-<p class="text-1237"><span class="text-rgb-24-60-56">Yang kamu dapat</span></p>
-<div class="frame-1238">
-<div class="frame-1239">
-<div class="icon-check-1240">
-<images src="<?= $base ?>/assets/images/vector-1241.svg" class="vector-1241" alt="vector" />
+
+<div class="garis"></div>
+<div class="baris-antara">
+<h2 class="judul-seksi">Ulasan (<?= $j['jml_ulasan'] ?>)</h2>
+<?php if (!$semua && $j['jml_ulasan'] > 3) { ?>
+<a href="?id=<?= $id ?>&semua=1" class="tautan-garis">Lihat semua</a>
+<?php } ?>
 </div>
-<p class="text-1242"><span class="text-rgb-24-60-56">Estimasi pengerjaan <?= h($j['estimasi']) ?></span></p>
-</div>
-<div class="frame-1239">
-<div class="icon-check-1240">
-<images src="<?= $base ?>/assets/images/vector-1241.svg" class="vector-1241" alt="vector" />
-</div>
-<p class="text-1242"><span class="text-rgb-24-60-56">Harga mulai Rp<?= number_format($j['harga_mulai'], 0, ',', '.') ?> <?= h($j['satuan']) ?></span></p>
-</div>
-<div class="frame-1239">
-<div class="icon-check-1240">
-<images src="<?= $base ?>/assets/images/vector-1241.svg" class="vector-1241" alt="vector" />
-</div>
-<p class="text-1242"><span class="text-rgb-24-60-56">Pembayaran langsung dengan penyedia</span></p>
-</div>
-</div>
-<div class="divider-1255"></div>
-<div class="frame-1256">
-<p class="text-1257"><span class="text-rgb-24-60-56">Ulasan (<?= $j['jml_ulasan'] ?>)</span></p>
-</div>
-<div class="frame-1259">
+<div>
 <?php if ($j['jml_ulasan'] == 0) { ?>
-<p class="text-1236"><span class="text-rgb-88-111-107">Belum ada ulasan.</span></p>
+<p class="sub">Belum ada ulasan.</p>
 <?php } ?>
 <?php while ($l = mysqli_fetch_assoc($ulasan)) { ?>
-<div class="review-item" style="border: 1px solid rgba(220, 231, 227, 1)">
-<div class="avatar" style="background-color: rgba(231, 244, 239, 1)">
-<div class="icon-user-1262">
-<images src="<?= $base ?>/assets/images/vector-1263.svg" class="vector-1263" alt="vector" />
-<images src="<?= $base ?>/assets/images/vector-1264.svg" class="vector-1264" alt="vector" />
+<div class="ulasan">
+<span class="avatar"><?= ikon('user', 20) ?></span>
+<div class="ulasan-isi">
+<div class="baris-ulasan">
+<strong><?= h($l['nama_lengkap']) ?></strong>
+<div class="rating"><?= ikon('bintang', 16) ?><strong><?= number_format($l['rating'], 1) ?></strong></div>
+<span class="kecil"><?= tgl($l['tgl_ulasan']) ?></span>
 </div>
-</div>
-<div class="frame-1265">
-<div class="frame-1266">
-<p class="text-1267"><span class="text-rgb-24-60-56"><?= h($l['nama_lengkap']) ?></span></p>
-<div class="rating">
-<div class="icon-star-1269">
-<images src="<?= $base ?>/assets/images/vector-1270.svg" class="vector-1270" alt="vector" />
-</div>
-<p class="text-1271"><span class="text-rgb-24-60-56"><?= number_format($l['rating'], 1) ?></span></p>
-</div>
-<p class="text-1273"><span class="text-rgb-88-111-107"><?= tgl($l['tgl_ulasan']) ?></span></p>
-</div>
-<p class="text-1274"><span class="text-rgb-24-60-56"><?= h($l['komentar']) ?></span></p>
+<p><?= h($l['komentar']) ?></p>
 </div>
 </div>
 <?php } ?>
 </div>
 </div>
 
-<div class="frame-1305">
-<p class="text-1306"><span class="text-rgb-88-111-107">Mulai dari</span></p>
-<p class="text-1307"><span class="text-rgb-24-60-56">Rp<?= number_format($j['harga_mulai'], 0, ',', '.') ?><?= $akhiran[$j['satuan']] ?></span></p>
-<div class="frame-1308">
-<div class="icon-clock-1309">
-<images src="<?= $base ?>/assets/images/vector-1310.svg" class="vector-1310" alt="vector" />
-<images src="<?= $base ?>/assets/images/vector-1311.svg" class="vector-1311" alt="vector" />
-</div>
-<p class="text-1312"><span class="text-rgb-24-60-56">Estimasi <?= h($j['estimasi']) ?></span></p>
+<div class="kartu kartu-detail">
+<span class="kecil">Mulai dari</span>
+<span class="harga-besar">Rp<?= number_format($j['harga_mulai'], 0, ',', '.') ?><?= $akhiran[$j['satuan']] ?></span>
+<div class="baris-meta-jasa" style="gap:6px">
+<?= ikon('jam', 16) ?>
+<span>Estimasi <?= h($j['estimasi']) ?></span>
 </div>
 
 <?php if ($milik_sendiri) { ?>
-<p class="text-1315"><span class="text-rgb-88-111-107">Ini jasa milikmu. <?= $j['status'] == 'aktif' ? 'Pesanan masuk bisa kamu lihat di Transaksi Saya.' : 'Jasa belum tampil di katalog sampai diverifikasi admin.' ?></span></p>
+<p class="kecil" style="text-align:center"><?= $j['status'] == 'aktif' ? 'Ini jasa milikmu. Pesanan masuk bisa kamu lihat di Transaksi Saya.' : 'Ini jasa milikmu. Jasa belum tampil di katalog sampai diverifikasi admin.' ?></p>
 <?php } else { ?>
-<form method="post" action="<?= $base ?>/proses/pesan_jasa.php" style="display:flex;flex-direction:column;gap:12px;width:100%">
+<form method="post" action="<?= $base ?>/proses/pesan_jasa.php" class="form" style="gap:12px;width:100%">
 <input type="hidden" name="id_jasa" value="<?= $id ?>">
-<textarea name="catatan" class="isian" placeholder="Tulis kebutuhanmu untuk penyedia" required style="border:1px solid rgba(220,231,227,1);border-radius:8px;padding:10px 12px;box-sizing:border-box"></textarea>
-<button type="submit" class="button-primary" style="border:none;cursor:pointer;background-color: rgba(13, 128, 117, 1); box-shadow: 0px 3px 8px rgba(13, 115, 102, 0.16); border-radius: 10px">
-<p class="text-1314"><span class="text-white">Pesan Jasa</span></p>
-</button>
+<textarea name="catatan" class="isian" placeholder="Tulis kebutuhanmu untuk penyedia" required></textarea>
+<button type="submit" class="tombol tombol-penuh">Pesan Jasa</button>
 </form>
-<p class="text-1315"><span class="text-rgb-88-111-107">Pembayaran dilakukan langsung dengan penyedia. Nomor WhatsApp tampil setelah pesanan diterima.</span></p>
+<p class="kecil" style="text-align:center">Pembayaran dilakukan langsung dengan penyedia. Nomor WhatsApp tampil setelah pesanan diterima.</p>
 <?php } ?>
 
-<div class="divider-1316"></div>
-<div class="frame-1317">
-<div class="avatar" style="background-color: rgba(231, 244, 239, 1)">
-<div class="icon-user-1319">
-<images src="<?= $base ?>/assets/images/vector-1320.svg" class="vector-1320" alt="vector" />
-<images src="<?= $base ?>/assets/images/vector-1321.svg" class="vector-1321" alt="vector" />
-</div>
-</div>
-<div class="frame-1322">
-<p class="text-1323"><span class="text-rgb-24-60-56"><?= h($j['nama_lengkap']) ?></span></p>
-<div class="frame-1324">
-<div class="badge-verified" style="background-color: rgba(229, 245, 235, 1); border: 1px solid rgba(229, 245, 235, 1); border-radius: 20px">
-<div class="icon-shield-1326">
-<images src="<?= $base ?>/assets/images/vector-1327.svg" class="vector-1327" alt="vector" />
-<images src="<?= $base ?>/assets/images/vector-1328.svg" class="vector-1328" alt="vector" />
-</div>
-<p class="text-1329"><span class="text-rgb-22-112-76">Terverifikasi</span></p>
-</div>
+<div class="garis"></div>
+<div class="peminta-besar">
+<span class="avatar"><?= ikon('user', 20) ?></span>
+<div class="tumpuk" style="gap:4px">
+<strong><?= h($j['nama_lengkap']) ?></strong>
+<div class="baris-lencana" style="gap:6px">
+<span class="lencana"><?= ikon('perisai', 12) ?> Terverifikasi</span>
 <?php if ($j['jenis_pengguna'] == 'mahasiswa') { ?>
-<div class="badge-mahasiswa" style="background-color: rgba(229, 245, 235, 1); border: 1px solid rgba(229, 245, 235, 1); border-radius: 20px">
-<div class="icon-cap-1331">
-<images src="<?= $base ?>/assets/images/vector-1332.svg" class="vector-1332" alt="vector" />
-<images src="<?= $base ?>/assets/images/vector-1333.svg" class="vector-1333" alt="vector" />
-</div>
-<p class="text-1334"><span class="text-rgb-22-112-76">Mahasiswa</span></p>
-</div>
+<span class="lencana"><?= ikon('topi', 12) ?> Mahasiswa</span>
 <?php } ?>
 </div>
 </div>
 </div>
-<div class="frame-1335">
-<div class="frame-1336">
-<p class="text-1337"><span class="text-rgb-88-111-107">Skor kepercayaan</span></p>
-<p class="text-1338"><span class="text-rgb-24-60-56"><?= $j['skor_kepercayaan'] ?></span></p>
+
+<div class="stat-dua">
+<div class="stat-kotak"><span>Skor kepercayaan</span><strong><?= $j['skor_kepercayaan'] ?></strong></div>
+<div class="stat-kotak"><span>Rating</span><strong><?= $j['jml_ulasan'] > 0 ? $j['rata'] : '-' ?></strong></div>
 </div>
-<div class="frame-1339">
-<p class="text-1340"><span class="text-rgb-88-111-107">Rating</span></p>
-<p class="text-1341"><span class="text-rgb-24-60-56"><?= $j['jml_ulasan'] > 0 ? $j['rata'] : '-' ?></span></p>
+<div class="stat-dua">
+<div class="stat-kotak"><span>Transaksi selesai</span><strong><?= $j['jml_selesai'] ?></strong></div>
+<div class="stat-kotak"><span>Terlambat</span><strong><?= $j['jumlah_terlambat'] ?> kali</strong></div>
 </div>
-</div>
-<div class="frame-1342">
-<div class="frame-1343">
-<p class="text-1344"><span class="text-rgb-88-111-107">Transaksi selesai</span></p>
-<p class="text-1345"><span class="text-rgb-24-60-56"><?= $j['jml_selesai'] ?></span></p>
-</div>
-<div class="frame-1346">
-<p class="text-1347"><span class="text-rgb-88-111-107">Terlambat</span></p>
-<p class="text-1348"><span class="text-rgb-24-60-56"><?= $j['jumlah_terlambat'] ?> kali</span></p>
-</div>
-</div>
-<a href="profil-pengguna.php?id=<?= $j['id_penyedia'] ?>" style="text-decoration:none">
-<div class="button-secondary" style="border: 1px solid rgba(220, 231, 227, 1); border-radius: 10px">
-<p class="text-1350"><span class="text-rgb-24-60-56">Lihat Profil</span></p>
-</div>
-</a>
+<a href="profil-pengguna.php?id=<?= $j['id_penyedia'] ?>" class="tombol tombol-kedua tombol-penuh">Lihat Profil</a>
 </div>
 
 </div>
-</div>
-<?php include '../../footer.php'; ?>
+</main>
+<?php include '../../layout/footer.php'; ?>
 </div>
 </body>
 </html>

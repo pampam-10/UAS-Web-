@@ -9,59 +9,52 @@ $kategori = mysqli_query($koneksi, "SELECT * FROM kategori WHERE jenis = 'jasa'"
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Daftarkan Jasa - Surpin</title>
-  <link href="https://fonts.googleapis.com/css?family=Inter&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="<?= $base ?>/assets/css/style.css">
+  <link href="https://fonts.googleapis.com/css?family=Inter:400,500,600,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="<?= $base ?>/assets/css/surpin.css">
 </head>
 <body>
-<div class="11-daftarkan-jasa-1354">
-<?php include '../../navbar.php'; ?>
-<div class="content-1368">
-<div class="frame-1369">
-<a href="katalog-jasa.php" style="text-decoration:none"><p class="text-1370"><span class="text-rgb-88-111-107">Katalog Jasa</span></p></a>
-<p class="text-1371"><span class="text-rgb-88-111-107">/</span></p>
-<p class="text-1372"><span class="text-rgb-24-60-56">Daftarkan Jasa</span></p>
+<div class="halaman">
+<?php include '../../layout/navbar.php'; ?>
+<main class="konten">
+
+<div class="jejak">
+<a href="katalog-jasa.php">Katalog Jasa</a>
+<span>/</span>
+<span>Daftarkan Jasa</span>
 </div>
-<div class="frame-1373">
-<div class="frame-1374">
-<p class="text-1375"><span class="text-rgb-24-60-56">Daftarkan Jasa</span></p>
-<p class="text-1376"><span class="text-rgb-88-111-107">Tawarkan keahlianmu ke pengguna lain di sekitar kampus.</span></p>
+
+<div class="kartu kartu-auth kartu-form">
+<div class="kepala-kartu">
+<h1 class="judul-kartu">Daftarkan Jasa</h1>
+<p class="sub">Tawarkan keahlianmu ke pengguna lain di sekitar kampus.</p>
+</div>
 <?php if (isset($_GET['ok'])) { ?>
-<p class="text-1376"><span class="text-rgb-22-112-76">Jasa terkirim dan menunggu verifikasi admin maksimal 1x24 jam.</span></p>
+<div class="info"><?= ikon('centang', 18) ?><p>Jasa terkirim dan menunggu verifikasi admin maksimal 1x24 jam.</p></div>
 <?php } ?>
-</div>
-<form method="post" enctype="multipart/form-data" action="<?= $base ?>/proses/daftar_jasa.php" style="display:contents">
-<div class="input">
-<p class="text-1378"><span class="text-rgb-24-60-56">Nama jasa</span></p>
-<div class="field-1379">
+<form method="post" enctype="multipart/form-data" action="<?= $base ?>/proses/daftar_jasa.php" class="form">
+<div class="kolom">
+<label>Nama jasa</label>
 <input type="text" name="nama_jasa" class="isian" placeholder="Contoh: Jasa edit video presentasi" required>
 </div>
-</div>
-<div class="select">
-<p class="text-1382"><span class="text-rgb-24-60-56">Kategori</span></p>
-<div class="field-1383">
+<div class="kolom">
+<label>Kategori</label>
 <select name="id_kategori" class="isian" required>
 <?php while ($k = mysqli_fetch_assoc($kategori)) { ?>
 <option value="<?= $k['id_kategori'] ?>"><?= h($k['nama_kategori']) ?></option>
 <?php } ?>
 </select>
 </div>
-</div>
-<div class="textarea">
-<p class="text-1388"><span class="text-rgb-24-60-56">Deskripsi</span></p>
-<div class="field-1389">
+<div class="kolom">
+<label>Deskripsi</label>
 <textarea name="deskripsi" class="isian" placeholder="Jelaskan layanan, hasil yang didapat, dan batasan jasa" required></textarea>
 </div>
-</div>
-<div class="frame-1391">
-<div class="input">
-<p class="text-1393"><span class="text-rgb-24-60-56">Harga mulai dari</span></p>
-<div class="field-1394">
+<div class="kolom-dua">
+<div class="kolom">
+<label>Harga mulai dari</label>
 <input type="number" name="harga_mulai" min="0" class="isian" placeholder="Contoh: 50000" required>
 </div>
-</div>
-<div class="select">
-<p class="text-1397"><span class="text-rgb-24-60-56">Satuan harga</span></p>
-<div class="field-1398">
+<div class="kolom">
+<label>Satuan harga</label>
 <select name="satuan" class="isian">
 <option value="per project">per project</option>
 <option value="per jam">per jam</option>
@@ -69,40 +62,44 @@ $kategori = mysqli_query($koneksi, "SELECT * FROM kategori WHERE jenis = 'jasa'"
 </select>
 </div>
 </div>
+<div class="kolom">
+<label>Estimasi pengerjaan</label>
+<input type="text" name="estimasi" class="isian" placeholder="Contoh: 2–3 hari" required>
 </div>
-<div class="input">
-<p class="text-1403"><span class="text-rgb-24-60-56">Estimasi pengerjaan</span></p>
-<div class="field-1404">
-<input type="text" name="estimasi" class="isian" placeholder="Contoh: 2-3 hari" required>
+<div class="kolom">
+<label>Portofolio / sertifikat (bisa lebih dari satu)</label>
+<label class="unggah-area">
+<input type="file" name="portofolio[]" accept="image/png,image/jpeg" multiple required>
+<?= ikon('unggah', 24) ?>
+<span class="unggah-teks">Klik untuk unggah</span>
+<span class="unggah-bantu">JPG atau PNG, maks. 2 MB</span>
+</label>
 </div>
+<div class="info biru">
+<?= ikon('perisai', 18) ?>
+<p>Jasa aktif setelah portofolio diverifikasi admin (maksimal 1x24 jam). Harga hanya sebagai informasi, pembayaran dilakukan langsung di luar Surpin.</p>
 </div>
-<div class="uploadbox">
-<p class="text-1407"><span class="text-rgb-24-60-56">Portofolio / sertifikat (maksimal 5 file)</span></p>
-<div class="drop-area-1408">
-<input type="file" name="portofolio[]" class="isian" accept="image/png,image/jpeg" multiple required>
-</div>
-</div>
-<div class="info-1415">
-<div class="icon-shield-1416">
-<images src="<?= $base ?>/assets/images/vector-1417.svg" class="vector-1417" alt="vector" />
-<images src="<?= $base ?>/assets/images/vector-1418.svg" class="vector-1418" alt="vector" />
-</div>
-<p class="text-1419"><span class="text-rgb-24-60-56">Jasa aktif setelah portofolio diverifikasi admin (maksimal 1x24 jam). Harga hanya sebagai informasi, pembayaran dilakukan langsung di luar Surpin.</span></p>
-</div>
-<div class="frame-1420">
-<a href="katalog-jasa.php" style="text-decoration:none">
-<div class="button-secondary" style="border: 1px solid rgba(220, 231, 227, 1); border-radius: 10px">
-<p class="text-1422"><span class="text-rgb-24-60-56">Batal</span></p>
-</div>
-</a>
-<button type="submit" class="button-primary" style="border:none;cursor:pointer;background-color: rgba(13, 128, 117, 1); box-shadow: 0px 3px 8px rgba(13, 115, 102, 0.16); border-radius: 10px">
-<p class="text-1424"><span class="text-white">Daftarkan Jasa</span></p>
-</button>
+<div class="tombol-baris">
+<a href="katalog-jasa.php" class="tombol tombol-kedua">Batal</a>
+<button type="submit" class="tombol">Daftarkan Jasa</button>
 </div>
 </form>
 </div>
+
+</main>
+<?php include '../../layout/footer.php'; ?>
 </div>
-<?php include '../../footer.php'; ?>
-</div>
+<script>
+document.querySelectorAll('.unggah-area input').forEach(function (el) {
+  el.addEventListener('change', function () {
+    var teks = this.parentNode.querySelector('.unggah-teks');
+    if (this.files.length > 1) {
+      teks.textContent = this.files.length + ' file dipilih';
+    } else if (this.files.length == 1) {
+      teks.textContent = this.files[0].name;
+    }
+  });
+});
+</script>
 </body>
 </html>
