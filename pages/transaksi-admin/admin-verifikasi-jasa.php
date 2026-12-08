@@ -3,17 +3,21 @@ include '../../cek_admin.php';
 
 $id_dipilih = isset($_GET['id']) ? (int)$_GET['id'] : 0;
 
+if (!function_exists('hitung')) {
 function hitung($koneksi, $sql) {
     $hasil = mysqli_fetch_assoc(mysqli_query($koneksi, $sql));
     return (int)$hasil['jml'];
 }
+}
 
+if (!function_exists('menu_admin')) {
 function menu_admin($href, $teks, $aktif, $kelas) {
     if ($aktif) {
         echo '<a href="' . $href . '" style="text-decoration:none"><div class="admin-menu-active" style="background-color: rgba(231, 244, 239, 1)"><p class="' . $kelas . '"><span class="text-rgb-13-128-117">' . $teks . '</span></p></div></a>';
     } else {
         echo '<a href="' . $href . '" style="text-decoration:none"><div class="admin-menu-default"><p class="' . $kelas . '"><span class="text-rgb-24-60-56">' . $teks . '</span></p></div></a>';
     }
+}
 }
 
 $jml_akun = hitung($koneksi, "SELECT COUNT(*) AS jml FROM users WHERE status_akun = 'menunggu' AND peran = 'pengguna' AND foto_ktp IS NOT NULL AND foto_ktp <> ''");

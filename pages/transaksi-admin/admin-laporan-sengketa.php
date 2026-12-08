@@ -7,11 +7,14 @@ if (!in_array($tab, ['sengketa', 'pengguna', 'selesai'])) {
 }
 $id_dipilih = isset($_GET['id']) ? (int)$_GET['id'] : 0;
 
+if (!function_exists('hitung')) {
 function hitung($koneksi, $sql) {
     $hasil = mysqli_fetch_assoc(mysqli_query($koneksi, $sql));
     return (int)$hasil['jml'];
 }
+}
 
+if (!function_exists('chip_laporan')) {
 function chip_laporan($jenis, $status) {
     $merah = ['rgba(252, 235, 235, 1)', 'text-rgb-181-65-65'];
     $kuning = ['rgba(255, 243, 217, 1)', 'text-rgb-148-97-20'];
@@ -28,6 +31,7 @@ function chip_laporan($jenis, $status) {
         return array_merge(['DIPROSES', 'statuschip'], $biru);
     }
     return array_merge(['BARU', 'statuschip'], $kuning);
+}
 }
 
 // Detail laporan yang dipilih (dibuka admin -> status baru menjadi diproses)
@@ -109,12 +113,14 @@ $gaya_kedua = 'cursor:pointer;background:transparent;border: 1px solid rgba(220,
 $gaya_blokir = 'border:none;cursor:pointer;background-color: rgba(252, 235, 235, 1); box-shadow: 0px 3px 8px rgba(13, 115, 102, 0.16); border-radius: 10px';
 $gaya_foto = 'width:100%;height:240px;object-fit:cover;border-radius:8px';
 
+if (!function_exists('menu_admin')) {
 function menu_admin($href, $teks, $aktif) {
     if ($aktif) {
         echo '<a href="' . $href . '" style="text-decoration:none"><div class="admin-menu-active" style="background-color: rgba(231, 244, 239, 1)"><p class="text-2034"><span class="text-rgb-13-128-117">' . $teks . '</span></p></div></a>';
     } else {
         echo '<a href="' . $href . '" style="text-decoration:none"><div class="admin-menu-default"><p class="text-2030"><span class="text-rgb-24-60-56">' . $teks . '</span></p></div></a>';
     }
+}
 }
 ?>
 <!DOCTYPE html>

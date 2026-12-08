@@ -12,20 +12,27 @@ $hari_ini = date('Y-m-d');
 // Konfirmasi otomatis: barang yang sudah diserahkan > 24 jam dianggap diterima
 mysqli_query($koneksi, "UPDATE peminjaman SET status='dipinjam' WHERE status='diserahkan' AND tgl_diserahkan <= (NOW() - INTERVAL 1 DAY)");
 
+if (!function_exists('hitung')) {
 function hitung($koneksi, $sql) {
     $hasil = mysqli_fetch_assoc(mysqli_query($koneksi, $sql));
     return (int)$hasil['jml'];
 }
+}
 
+if (!function_exists('link_wa')) {
 function link_wa($no) {
     return 'https://wa.me/' . preg_replace('/^0/', '62', $no);
 }
+}
 
+if (!function_exists('hitung_mundur')) {
 function hitung_mundur($detik) {
     $detik = max(0, (int)$detik);
     return '<span class="hitung-mundur" data-detik="' . $detik . '">' . gmdate('H:i:s', $detik) . '</span>';
 }
+}
 
+if (!function_exists('chip_transaksi')) {
 function chip_transaksi($status, $terlambat) {
     $merah = ['rgba(252, 235, 235, 1)', 'text-rgb-181-65-65', 'statuschip-strong'];
     $biru = ['rgba(234, 242, 252, 1)', 'text-rgb-50-107-160', 'statuschip'];
@@ -50,7 +57,9 @@ function chip_transaksi($status, $terlambat) {
     ];
     return $daftar[$status];
 }
+}
 
+if (!function_exists('stepper')) {
 function stepper($urutan, $nama, $status) {
     global $base;
     $posisi = array_search($status, $urutan);
@@ -74,6 +83,7 @@ function stepper($urutan, $nama, $status) {
         }
     }
     echo '</div>';
+}
 }
 
 $pesan_pinjam = [
