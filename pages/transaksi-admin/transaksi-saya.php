@@ -6,7 +6,11 @@ $tab = isset($_GET['tab']) ? $_GET['tab'] : 'pinjam';
 if (!in_array($tab, ['pinjam', 'pinjamkan', 'jasa'])) {
     $tab = 'pinjam';
 }
+date_default_timezone_set('Asia/Jakarta');
 $hari_ini = date('Y-m-d');
+
+// Konfirmasi otomatis: barang yang sudah diserahkan > 24 jam dianggap diterima
+mysqli_query($koneksi, "UPDATE peminjaman SET status='dipinjam' WHERE status='diserahkan' AND tgl_diserahkan <= (NOW() - INTERVAL 1 DAY)");
 
 function hitung($koneksi, $sql) {
     $hasil = mysqli_fetch_assoc(mysqli_query($koneksi, $sql));
@@ -15,6 +19,11 @@ function hitung($koneksi, $sql) {
 
 function link_wa($no) {
     return 'https://wa.me/' . preg_replace('/^0/', '62', $no);
+}
+
+function hitung_mundur($detik) {
+    $detik = max(0, (int)$detik);
+    return '<span class="hitung-mundur" data-detik="' . $detik . '">' . gmdate('H:i:s', $detik) . '</span>';
 }
 
 function chip_transaksi($status, $terlambat) {
@@ -57,7 +66,7 @@ function stepper($urutan, $nama, $status) {
             }
         }
         if ($semua || $i < $posisi) {
-            echo '<div class="step-done"><div class="frame-1572"><div class="icon-check-1573"><images src="' . $base . '/assets/images/vector-1574.svg" class="vector-1574" alt="vector" /></div></div><p class="text-1575"><span class="text-rgb-24-60-56">' . $nama[$i] . '</span></p></div>';
+            echo '<div class="step-done"><div class="frame-1572"><div class="icon-check-1573"><img src="' . $base . '/assets/img/vector-1574.svg" class="vector-1574" alt="vector" /></div></div><p class="text-1575"><span class="text-rgb-24-60-56">' . $nama[$i] . '</span></p></div>';
         } elseif ($i == $posisi) {
             echo '<div class="step-current"><div class="frame-1579"><p class="text-1580"><span class="text-rgb-24-60-56">' . ($i + 1) . '</span></p></div><p class="text-1581"><span class="text-rgb-24-60-56">' . $nama[$i] . '</span></p></div>';
         } else {
@@ -70,7 +79,7 @@ function stepper($urutan, $nama, $status) {
 $pesan_pinjam = [
     'pinjam' => [
         'disepakati' => '{lawan} akan menyerahkan barang dan mengunggah foto serah terima. Hubungi lewat WhatsApp untuk mengatur lokasi.',
-        'diserahkan' => '{lawan} sudah menyerahkan barang dan mengunggah foto. Periksa barangnya, lalu konfirmasi diterima.',
+        'diserahkan' => '{lawan} sudah menyerahkan barang dan mengunggah foto. Konfirmasi otomatis dalam {mundur}. Setelah itu kamu masih punya 3 hari untuk mengajukan sengketa.',
         'dipinjam' => 'Barang sedang kamu pinjam. Kembalikan sebelum {tenggat} dan unggah foto pengembalian.',
         'dikembalikan' => 'Kamu sudah mengembalikan barang. Menunggu {lawan} mengonfirmasi.',
         'selesai' => 'Transaksi selesai. Terima kasih!',
@@ -78,7 +87,7 @@ $pesan_pinjam = [
     ],
     'pinjamkan' => [
         'disepakati' => 'Serahkan barang ke {lawan} dan unggah foto serah terima.',
-        'diserahkan' => 'Menunggu {lawan} mengonfirmasi barang diterima.',
+        'diserahkan' => 'Menunggu {lawan} mengonfirmasi barang diterima. Konfirmasi otomatis dalam {mundur}.',
         'dipinjam' => 'Barang sedang dipinjam {lawan}. Tenggat {tenggat}.',
         'dikembalikan' => '{lawan} sudah mengembalikan barang. Periksa kondisinya, lalu konfirmasi selesai.',
         'selesai' => 'Transaksi selesai.',
@@ -123,6 +132,7 @@ if ($tab == 'jasa') {
     $kolom_saya = ($tab == 'pinjam') ? 'p.id_peminjam' : 'p.id_pemilik';
     $kolom_lawan = ($tab == 'pinjam') ? 'p.id_pemilik' : 'p.id_peminjam';
     $q = mysqli_query($koneksi, "SELECT p.*, r.nama_barang, t.foto_barang,
+      TIMESTAMPDIFF(SECOND, NOW(), DATE_ADD(p.tgl_diserahkan, INTERVAL 1 DAY)) AS sisa_detik,
       u.id_user AS id_lawan, u.nama_lengkap AS lawan, u.no_wa AS wa_lawan,
       (SELECT COUNT(*) FROM ulasan l WHERE l.id_peminjaman = p.id_peminjaman AND l.id_pemberi = $saya) AS sudah_ulas
       FROM peminjaman p JOIN tawaran t ON p.id_tawaran = t.id_tawaran
@@ -184,7 +194,18 @@ $gaya_ringkasan = 'cursor:pointer;font-family:Inter,sans-serif;font-size:14px;co
     $terlambat = in_array($p['status'], ['diserahkan', 'dipinjam']) && $p['tenggat'] < $hari_ini;
     $hari_telat = (int)((strtotime($hari_ini) - strtotime($p['tenggat'])) / 86400);
     $c = chip_transaksi($p['status'], $terlambat);
-    $teks = str_replace(['{lawan}', '{tenggat}'], [$p['lawan'], tgl($p['tenggat'])], $pesan_pinjam[$tab][$p['status']]);
+    $teks = h(str_replace(['{lawan}', '{tenggat}'], [$p['lawan'], tgl($p['tenggat'])], $pesan_pinjam[$tab][$p['status']]));
+    $teks = str_replace('{mundur}', hitung_mundur($p['sisa_detik']), $teks);
+    $sisa_hari = (int)ceil((strtotime($p['tenggat']) - strtotime($hari_ini)) / 86400);
+    if ($p['status'] == 'selesai') {
+        $ket = 'Selesai ' . tgl($p['tgl_dikembalikan'] ? $p['tgl_dikembalikan'] : $p['tenggat']);
+    } elseif ($terlambat) {
+        $ket = 'Tenggat ' . tgl($p['tenggat']);
+    } elseif (in_array($p['status'], ['diserahkan', 'dipinjam']) && $sisa_hari >= 0) {
+        $ket = 'Tenggat ' . tgl($p['tenggat']) . ($sisa_hari == 0 ? ' · hari ini' : ' · ' . $sisa_hari . ' hari lagi');
+    } else {
+        $ket = 'Tenggat ' . tgl($p['tenggat']);
+    }
     $bukti = [];
     $qb = mysqli_query($koneksi, "SELECT * FROM bukti_foto WHERE id_peminjaman = " . (int)$p['id_peminjaman'] . " ORDER BY tgl_unggah");
     while ($b = mysqli_fetch_assoc($qb)) {
@@ -194,15 +215,15 @@ $gaya_ringkasan = 'cursor:pointer;font-family:Inter,sans-serif;font-size:14px;co
 <div class="frame-1562">
 <div class="frame-1563">
 <?php if ($p['foto_barang'] != "") { ?>
-<images src="<?= $base ?>/uploads/<?= h($p['foto_barang']) ?>" alt="foto barang" style="width:64px;height:64px;flex:none;object-fit:cover;border-radius:10px">
+<img src="<?= $base ?>/uploads/<?= h($p['foto_barang']) ?>" alt="foto barang" style="width:64px;height:64px;flex:none;object-fit:cover;border-radius:10px">
 <?php } else { ?>
 <div style="width:64px;height:64px;flex:none;background-color:#e7f4ef;border-radius:10px"></div>
 <?php } ?>
 <div class="frame-1565">
 <p class="text-1566"><span class="text-rgb-24-60-56"><?= h($p['nama_barang']) ?></span></p>
-<p class="text-1567"><span class="text-rgb-88-111-107"><?= $tab == 'pinjam' ? 'Dipinjam dari ' : 'Dipinjam oleh ' ?><?= h($p['lawan']) ?> · Tenggat <?= tgl($p['tenggat']) ?></span></p>
+<p class="text-1567"><span class="text-rgb-88-111-107"><?= $tab == 'pinjam' ? 'Dipinjam dari ' : 'Dipinjam oleh ' ?><?= h($p['lawan']) ?> · <?= $ket ?></span></p>
 </div>
-<div class="<?= $c[4] ?>" style="background-color: <?= $c[1] ?>; border: 1px solid <?= $c[1] ?>; border-radius: 20px">
+<div class="<?= $c[3] ?>" style="background-color: <?= $c[1] ?>; border: 1px solid <?= $c[1] ?>; border-radius: 20px">
 <p class="text-1569"><span class="<?= $c[2] ?>"><?= $c[0] ?></span></p>
 </div>
 </div>
@@ -212,17 +233,17 @@ $gaya_ringkasan = 'cursor:pointer;font-family:Inter,sans-serif;font-size:14px;co
 <div class="frame-1600">
 <?php if ($terlambat) { ?>
 <div class="icon-alert-1700">
-<images src="<?= $base ?>/assets/images/vector-1701.svg" class="vector-1701" alt="vector" />
-<images src="<?= $base ?>/assets/images/vector-1702.svg" class="vector-1702" alt="vector" />
-<images src="<?= $base ?>/assets/images/vector-1703.svg" class="vector-1703" alt="vector" />
+<img src="<?= $base ?>/assets/img/vector-1701.svg" class="vector-1701" alt="vector" />
+<img src="<?= $base ?>/assets/img/vector-1702.svg" class="vector-1702" alt="vector" />
+<img src="<?= $base ?>/assets/img/vector-1703.svg" class="vector-1703" alt="vector" />
 </div>
 <p class="text-1604"><span class="text-rgb-24-60-56">Melewati tenggat <?= $hari_telat ?> hari. <?= $tab == 'pinjam' ? 'Keterlambatan tercatat di profilmu dan memengaruhi skor kepercayaan. Segera kembalikan barang.' : h($p['lawan']) . ' belum mengembalikan barang.' ?></span></p>
 <?php } else { ?>
 <div class="icon-clock-1601">
-<images src="<?= $base ?>/assets/images/vector-1602.svg" class="vector-1602" alt="vector" />
-<images src="<?= $base ?>/assets/images/vector-1603.svg" class="vector-1603" alt="vector" />
+<img src="<?= $base ?>/assets/img/vector-1602.svg" class="vector-1602" alt="vector" />
+<img src="<?= $base ?>/assets/img/vector-1603.svg" class="vector-1603" alt="vector" />
 </div>
-<p class="text-1604"><span class="text-rgb-24-60-56"><?= h($teks) ?></span></p>
+<p class="text-1604"><span class="text-rgb-24-60-56"><?= $teks ?></span></p>
 <?php } ?>
 </div>
 
@@ -292,7 +313,7 @@ $gaya_ringkasan = 'cursor:pointer;font-family:Inter,sans-serif;font-size:14px;co
 <summary style="<?= $gaya_ringkasan ?>">Lihat bukti foto (<?= count($bukti) ?>)</summary>
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
 <?php foreach ($bukti as $b) { ?>
-<a href="<?= $base ?>/uploads/<?= h($b['file_foto']) ?>" target="_blank" title="<?= h($b['jenis']) ?>"><images src="<?= $base ?>/uploads/<?= h($b['file_foto']) ?>" alt="bukti" style="width:96px;height:96px;object-fit:cover;border-radius:8px"></a>
+<a href="<?= $base ?>/uploads/<?= h($b['file_foto']) ?>" target="_blank" title="<?= h($b['jenis']) ?>"><img src="<?= $base ?>/uploads/<?= h($b['file_foto']) ?>" alt="bukti" style="width:96px;height:96px;object-fit:cover;border-radius:8px"></a>
 <?php } ?>
 </div>
 </details>
@@ -315,7 +336,7 @@ $gaya_ringkasan = 'cursor:pointer;font-family:Inter,sans-serif;font-size:14px;co
 <p class="text-1566"><span class="text-rgb-24-60-56"><?= h($s['nama_jasa']) ?></span></p>
 <p class="text-1567"><span class="text-rgb-88-111-107"><?= $penyedia ? 'Dipesan oleh ' : 'Penyedia: ' ?><?= h($lawan) ?> · <?= tgl($s['tgl_pesan']) ?></span></p>
 </div>
-<div class="<?= $c[4] ?>" style="background-color: <?= $c[1] ?>; border: 1px solid <?= $c[1] ?>; border-radius: 20px">
+<div class="<?= $c[3] ?>" style="background-color: <?= $c[1] ?>; border: 1px solid <?= $c[1] ?>; border-radius: 20px">
 <p class="text-1569"><span class="<?= $c[2] ?>"><?= $c[0] ?></span></p>
 </div>
 </div>
@@ -324,8 +345,8 @@ $gaya_ringkasan = 'cursor:pointer;font-family:Inter,sans-serif;font-size:14px;co
 
 <div class="frame-1600">
 <div class="icon-clock-1601">
-<images src="<?= $base ?>/assets/images/vector-1602.svg" class="vector-1602" alt="vector" />
-<images src="<?= $base ?>/assets/images/vector-1603.svg" class="vector-1603" alt="vector" />
+<img src="<?= $base ?>/assets/img/vector-1602.svg" class="vector-1602" alt="vector" />
+<img src="<?= $base ?>/assets/img/vector-1603.svg" class="vector-1603" alt="vector" />
 </div>
 <p class="text-1604"><span class="text-rgb-24-60-56"><?= h($teks) ?> Catatan pesanan: <?= h($s['catatan']) ?></span></p>
 </div>
@@ -379,5 +400,20 @@ $gaya_ringkasan = 'cursor:pointer;font-family:Inter,sans-serif;font-size:14px;co
 </div>
 <?php include '../../footer.php'; ?>
 </div>
+<script>
+(function () {
+  var daftar = document.querySelectorAll('.hitung-mundur');
+  if (!daftar.length) return;
+  function dua(n) { return (n < 10 ? '0' : '') + n; }
+  setInterval(function () {
+    daftar.forEach(function (el) {
+      var d = parseInt(el.getAttribute('data-detik'), 10) - 1;
+      if (d <= 0) { location.reload(); return; }
+      el.setAttribute('data-detik', d);
+      el.textContent = dua(Math.floor(d / 3600)) + ':' + dua(Math.floor(d % 3600 / 60)) + ':' + dua(d % 60);
+    });
+  }, 1000);
+})();
+</script>
 </body>
 </html>
