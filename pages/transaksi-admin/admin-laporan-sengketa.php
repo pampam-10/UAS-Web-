@@ -119,11 +119,11 @@ function chip_laporan($status, $jenis) {
 </div>
 
 <?php if ($pj) { ?>
-<div class="baris-foto">
+<div class="foto-sengketa-grid">
 <div class="kolom">
 <label>Foto serah terima<?= $serah ? ' · ' . tgl($serah['tgl_unggah']) : '' ?></label>
 <?php if ($serah) { ?>
-<a href="<?= $base ?>/uploads/<?= h($serah['file_foto']) ?>" target="_blank"><img src="<?= $base ?>/uploads/<?= h($serah['file_foto']) ?>" class="foto-bukti" style="width:346px" alt="serah terima"></a>
+<a href="<?= $base ?>/uploads/<?= h($serah['file_foto']) ?>" target="_blank"><img src="<?= $base ?>/uploads/<?= h($serah['file_foto']) ?>" class="foto-bukti" alt="serah terima"></a>
 <?php } else { ?>
 <span class="sub">Belum ada foto.</span>
 <?php } ?>
@@ -131,7 +131,7 @@ function chip_laporan($status, $jenis) {
 <div class="kolom">
 <label>Foto pengembalian<?= $kembali ? ' · ' . tgl($kembali['tgl_unggah']) : '' ?></label>
 <?php if ($kembali) { ?>
-<a href="<?= $base ?>/uploads/<?= h($kembali['file_foto']) ?>" target="_blank"><img src="<?= $base ?>/uploads/<?= h($kembali['file_foto']) ?>" class="foto-bukti" style="width:346px" alt="pengembalian"></a>
+<a href="<?= $base ?>/uploads/<?= h($kembali['file_foto']) ?>" target="_blank"><img src="<?= $base ?>/uploads/<?= h($kembali['file_foto']) ?>" class="foto-bukti" alt="pengembalian"></a>
 <?php } else { ?>
 <span class="sub">Belum ada foto.</span>
 <?php } ?>
@@ -139,7 +139,7 @@ function chip_laporan($status, $jenis) {
 </div>
 <?php } ?>
 
-<div class="detail-tiga" style="grid-template-columns:2fr 1fr">
+<div class="detail-tiga" style="grid-template-columns:1fr 1fr">
 <div class="kolom">
 <label>Isi <?= $l['jenis'] == 'sengketa' ? 'komplain' : 'laporan' ?></label>
 <p><?= h($l['alasan']) ?></p>
@@ -161,18 +161,16 @@ function chip_laporan($status, $jenis) {
 <p>Keputusan admin: <strong><?= h($l['keputusan']) ?></strong>. <?= h($l['catatan_admin']) ?></p>
 </div>
 <?php } else { ?>
-<form method="post" action="<?= $base ?>/proses/admin.php" class="form" style="gap:20px">
-<input type="hidden" name="jenis" value="laporan">
-<input type="hidden" name="id" value="<?= $l['id_laporan'] ?>">
-<input type="hidden" name="tab" value="<?= $tab ?>">
+<form method="post" action="<?= $base ?>/proses/admin_laporan.php" class="form" style="gap:20px">
+<input type="hidden" name="id_laporan" value="<?= $l['id_laporan'] ?>">
 <div class="kolom">
 <label>Catatan keputusan admin</label>
-<textarea name="alasan" class="isian" placeholder="Tulis hasil peninjauan dan keputusan"></textarea>
+<textarea name="catatan_admin" class="isian" placeholder="Tulis hasil peninjauan dan keputusan" required></textarea>
 </div>
 <div class="tombol-baris">
-<button type="submit" name="aksi" value="selesaikan" class="tombol tombol-kedua">Selesaikan</button>
-<button type="submit" name="aksi" value="peringatan" class="tombol tombol-kedua">Beri Peringatan</button>
-<button type="submit" name="aksi" value="blokir" class="tombol tombol-bahaya" onclick="return confirm('Blokir akun terlapor?')">Blokir Akun</button>
+<button type="submit" name="keputusan" value="selesaikan" class="tombol tombol-kedua">Selesaikan</button>
+<button type="submit" name="keputusan" value="peringatan" class="tombol tombol-kedua">Beri Peringatan</button>
+<button type="submit" name="keputusan" value="blokir" class="tombol tombol-bahaya" onclick="return confirm('Blokir akun terlapor?')">Blokir Akun</button>
 </div>
 </form>
 <?php } ?>

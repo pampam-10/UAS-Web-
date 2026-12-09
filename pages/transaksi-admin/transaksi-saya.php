@@ -86,6 +86,7 @@ $n_jasa = jumlah($koneksi, "SELECT COUNT(*) AS jml FROM pesanan_jasa ps JOIN jas
 
 if ($tab == 'jasa') {
     $q = mysqli_query($koneksi, "SELECT ps.*, j.nama_jasa, j.id_penyedia,
+      (SELECT file_portofolio FROM portofolio_jasa WHERE id_jasa = j.id_jasa ORDER BY id_portofolio LIMIT 1) AS sampul,
       up.nama_lengkap AS penyedia, up.no_wa AS wa_penyedia,
       um.nama_lengkap AS pemesan, um.no_wa AS wa_pemesan,
       (SELECT COUNT(*) FROM ulasan l WHERE l.id_pesanan = ps.id_pesanan AND l.id_pemberi = $saya) AS sudah_ulas
@@ -181,11 +182,25 @@ if ($aksi == 'ulas' && $id_aksi > 0) {
 <?php if ($p['foto_barang'] != "") { ?>
 <img src="<?= $base ?>/uploads/<?= h($p['foto_barang']) ?>" class="transaksi-foto" alt="foto barang">
 <?php } else { ?>
+<?php if (!empty($s['sampul'])) { ?>
+<img src="<?= $base ?>/uploads/<?= h($s['sampul']) ?>" class="transaksi-foto" alt="sampul jasa">
+<?php } else { ?>
 <div class="transaksi-foto sampul-kosong"><?= ikon('gambar', 32) ?></div>
+<?php } ?>
 <?php } ?>
 <div class="transaksi-judul">
 <h3><?= h($p['nama_barang']) ?></h3>
-<span class="kecil"><?= $tab == 'pinjam' ? 'Dipinjam dari ' : 'Dipinjam oleh ' ?><?= h($p['lawan']) ?> · Tenggat <?= tgl($p['tenggat']) ?></span>
+<?php
+$sisa_hari = (int)((strtotime($p['tenggat']) - strtotime($hari_ini)) / 86400);
+if ($p['status'] == 'selesai' && !empty($p['tgl_dikembalikan'])) {
+    $info_tgl = 'Selesai ' . tgl($p['tgl_dikembalikan']);
+} elseif (in_array($p['status'], ['diserahkan', 'dipinjam']) && $sisa_hari > 0) {
+    $info_tgl = 'Tenggat ' . tgl($p['tenggat']) . ' · ' . $sisa_hari . ' hari lagi';
+} else {
+    $info_tgl = 'Tenggat ' . tgl($p['tenggat']);
+}
+?>
+<span class="kecil"><?= $tab == 'pinjam' ? 'Dipinjam dari ' : 'Dipinjam oleh ' ?><?= h($p['lawan']) ?> · <?= $info_tgl ?></span>
 </div>
 <?= chip_transaksi($p['status'], $terlambat) ?>
 </div>
@@ -196,7 +211,13 @@ if ($aksi == 'ulas' && $id_aksi > 0) {
 <div class="banner-aksi <?= $terlambat ? 'banner-bahaya' : '' ?>">
 <?= $terlambat ? ikon('peringatan', 20) : ikon('jam', 20) ?>
 <p><?php if ($terlambat) { ?>Melewati tenggat <?= $hari_telat ?> hari. <?= $peran == 'peminjam' ? 'Keterlambatan tercatat di profilmu dan memengaruhi skor kepercayaan. Segera kembalikan barang.' : h($p['lawan']) . ' belum mengembalikan barang.' ?><?php } else { ?><?= h($teks) ?><?php } ?></p>
-<?php if (in_array($p['status'], ['diserahkan', 'dipinjam', 'dikembalikan'])) { ?>
+<?php if ($terlambat && $peran == 'peminjam' && $p['status'] == 'dipinjam') { ?>
+<form method="post" enctype="multipart/form-data" action="<?= $base ?>/proses/transaksi.php">
+<input type="hidden" name="id_peminjaman" value="<?= $p['id_peminjaman'] ?>">
+<input type="hidden" name="aksi" value="kembalikan">
+<label class="tombol">Unggah Foto Pengembalian<input type="file" name="foto" accept="image/png,image/jpeg" hidden onchange="if(this.files.length)this.form.submit()"></label>
+</form>
+<?php } elseif (in_array($p['status'], ['diserahkan', 'dipinjam', 'dikembalikan'])) { ?>
 <a href="?tab=<?= $tab ?>&aksi=komplain&id=<?= $p['id_peminjaman'] ?>" class="tombol tombol-kedua">Komplain</a>
 <?php } ?>
 <?php if ($peran == 'peminjam' && $p['status'] == 'diserahkan') { ?>
@@ -218,18 +239,26 @@ if ($aksi == 'ulas' && $id_aksi > 0) {
 <a href="<?= link_wa($p['wa_lawan']) ?>" target="_blank" class="tombol tombol-kedua">Hubungi via WhatsApp</a>
 
 <?php if ($peran == 'pemilik' && $p['status'] == 'disepakati') { ?>
-<form method="post" enctype="multipart/form-data" action="<?= $base ?>/proses/transaksi.php" class="form-sebaris">
+<form method="post" enctype="multipart/form-data" action="<?= $base ?>/proses/transaksi.php">
 <input type="hidden" name="id_peminjaman" value="<?= $p['id_peminjaman'] ?>">
-<input type="file" name="foto" class="isian" accept="image/png,image/jpeg" required>
-<button type="submit" name="aksi" value="serahkan" class="tombol">Serahkan Barang</button>
+<input type="hidden" name="aksi" value="serahkan">
+<label class="tombol">Serahkan Barang<input type="file" name="foto" accept="image/png,image/jpeg" hidden onchange="if(this.files.length)this.form.submit()"></label>
 </form>
 <?php } ?>
 
-<?php if ($peran == 'peminjam' && $p['status'] == 'dipinjam') { ?>
-<form method="post" enctype="multipart/form-data" action="<?= $base ?>/proses/transaksi.php" class="form-sebaris">
+<?php if ($peran == 'peminjam' && $p['status'] == 'dipinjam' && !$terlambat) { ?>
+<form method="post" enctype="multipart/form-data" action="<?= $base ?>/proses/transaksi.php">
 <input type="hidden" name="id_peminjaman" value="<?= $p['id_peminjaman'] ?>">
-<input type="file" name="foto" class="isian" accept="image/png,image/jpeg" required>
-<button type="submit" name="aksi" value="kembalikan" class="tombol"><?= $terlambat ? 'Unggah Foto Pengembalian' : 'Kembalikan Barang' ?></button>
+<input type="hidden" name="aksi" value="kembalikan">
+<label class="tombol">Kembalikan Barang<input type="file" name="foto" accept="image/png,image/jpeg" hidden onchange="if(this.files.length)this.form.submit()"></label>
+</form>
+<?php } ?>
+
+<?php if (in_array($p['status'], ['disepakati', 'diserahkan', 'dipinjam', 'dikembalikan'])) { ?>
+<form method="post" enctype="multipart/form-data" action="<?= $base ?>/proses/transaksi.php">
+<input type="hidden" name="id_peminjaman" value="<?= $p['id_peminjaman'] ?>">
+<input type="hidden" name="aksi" value="bukti">
+<label class="tombol tombol-kedua">Unggah Foto Bukti<input type="file" name="foto" accept="image/png,image/jpeg" hidden onchange="if(this.files.length)this.form.submit()"></label>
 </form>
 <?php } ?>
 
@@ -261,7 +290,11 @@ if ($aksi == 'ulas' && $id_aksi > 0) {
 ?>
 <div class="kartu kartu-transaksi">
 <div class="transaksi-kepala">
+<?php if (!empty($s['sampul'])) { ?>
+<img src="<?= $base ?>/uploads/<?= h($s['sampul']) ?>" class="transaksi-foto" alt="sampul jasa">
+<?php } else { ?>
 <div class="transaksi-foto sampul-kosong"><?= ikon('gambar', 32) ?></div>
+<?php } ?>
 <div class="transaksi-judul">
 <h3><?= h($s['nama_jasa']) ?></h3>
 <span class="kecil"><?= $penyedia ? 'Dipesan oleh ' : 'Penyedia: ' ?><?= h($lawan) ?> · <?= tgl($s['tgl_pesan']) ?></span>

@@ -50,7 +50,7 @@ $menu_aktif = '';
 <span><?= ikon('perisai', 16) ?> Skor kepercayaan dari riwayat transaksi</span>
 </div>
 </div>
-<images class="hero-gambar" src="<?= $base ?>/assets/images/node-41.png" alt="Kebersamaan komunitas kampus">
+<img class="hero-gambar" src="<?= $base ?>/assets/images/node-41.png" alt="Kebersamaan komunitas kampus">
 </section>
 
 <section class="bagian">
@@ -124,7 +124,7 @@ $menu_aktif = '';
 <?php foreach ($daftar_jasa as $j) { ?>
 <a href="<?= $base ?>/pages/jasa-profil/detail-jasa.php?id=<?= $j['id_jasa'] ?>" class="kartu-jasa">
 <?php if ($j['sampul'] != "") { ?>
-<images src="<?= $base ?>/uploads/<?= h($j['sampul']) ?>" class="sampul" alt="sampul jasa">
+<img src="<?= $base ?>/uploads/<?= h($j['sampul']) ?>" class="sampul" alt="sampul jasa">
 <?php } else { ?>
 <div class="sampul sampul-kosong"><?= ikon('gambar', 32) ?></div>
 <?php } ?>

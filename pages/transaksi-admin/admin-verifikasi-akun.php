@@ -108,16 +108,15 @@ if ($u) {
 <div class="baris-info"><span>Cek NIK ganda</span><span><?= $ganda == 0 ? 'Tidak ditemukan' : 'Ditemukan ' . $ganda . ' akun lain' ?></span></div>
 </div>
 </div>
-<form method="post" action="<?= $base ?>/proses/admin.php" class="form" style="gap:20px">
-<input type="hidden" name="jenis" value="akun">
-<input type="hidden" name="id" value="<?= $u['id_user'] ?>">
+<form method="post" action="<?= $base ?>/proses/admin_akun.php" class="form" style="gap:20px">
+<input type="hidden" name="id_user" value="<?= $u['id_user'] ?>">
 <div class="kolom">
 <label>Alasan (wajib jika ditolak)</label>
 <textarea name="alasan" class="isian" placeholder="Contoh: foto KTP buram, wajah tidak terlihat jelas"></textarea>
 </div>
 <div class="tombol-baris">
 <button type="submit" name="aksi" value="tolak" class="tombol tombol-bahaya">Tolak</button>
-<button type="submit" name="aksi" value="setujui" class="tombol">Setujui Akun</button>
+<button type="submit" name="aksi" value="setuju" class="tombol">Setujui Akun</button>
 </div>
 </form>
 </div>

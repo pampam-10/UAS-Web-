@@ -1,53 +1,79 @@
 <?php
-session_start();
-$base = "/UAS-Web-";
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+$doc_root = isset($_SERVER['DOCUMENT_ROOT']) ? str_replace('\\', '/', rtrim($_SERVER['DOCUMENT_ROOT'], '/\\')) : '';
+$app_root = str_replace('\\', '/', __DIR__);
+if ($doc_root !== '' && stripos($app_root, $doc_root) === 0) {
+    $base = substr($app_root, strlen($doc_root));
+} else {
+    $base = "/UAS-Web-";
+}
+
 $koneksi = mysqli_connect("localhost", "root", "", "db_surpin");
 if (!$koneksi) {
-    die("Koneksi gagal: " . mysqli_connect_error());
+    die("Koneksi database gagal: " . mysqli_connect_error());
 }
+mysqli_set_charset($koneksi, "utf8mb4");
 
 function pindah($tujuan) {
     global $base;
-    header("Location: " . $base . "/" . $tujuan);
+    header("Location: " . $base . "/" . ltrim($tujuan, '/'));
     exit;
 }
 
+function wajib_post($kembali = "index.php") {
+    if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+        pindah($kembali);
+    }
+}
+
 function h($teks) {
-    return htmlspecialchars($teks);
+    return htmlspecialchars((string)$teks, ENT_QUOTES, 'UTF-8');
 }
 
 function jumlah($koneksi, $sql) {
-    $hasil = mysqli_fetch_assoc(mysqli_query($koneksi, $sql));
-    return (int)$hasil['jml'];
+    $q = mysqli_query($koneksi, $sql);
+    if (!$q) {
+        return 0;
+    }
+    $hasil = mysqli_fetch_assoc($q);
+    return $hasil ? (int)$hasil['jml'] : 0;
 }
 
 function tgl($tanggal) {
-    $bulan = ['', 'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+    if (!$tanggal) {
+        return '-';
+    }
     $t = strtotime($tanggal);
+    if (!$t) {
+        return '-';
+    }
+    $bulan = ['', 'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
     return date('j', $t) . ' ' . $bulan[(int)date('n', $t)] . ' ' . date('Y', $t);
 }
 
-function chip_status($status) {
-    $daftar = [
-        'open' => ['OPEN', 'rgba(229, 245, 235, 1)', 'text-rgb-22-112-76'],
-        'ada_tawaran' => ['ADA TAWARAN', 'rgba(255, 243, 217, 1)', 'text-rgb-148-97-20'],
-        'disepakati' => ['DISEPAKATI', 'rgba(234, 242, 252, 1)', 'text-rgb-50-107-160'],
-        'selesai' => ['SELESAI', 'rgba(229, 245, 235, 1)', 'text-rgb-22-112-76'],
-        'dibatalkan' => ['DIBATALKAN', 'rgba(252, 235, 235, 1)', 'text-rgb-181-65-65']
-    ];
-    return $daftar[$status];
-}
-
 function simpan_foto($file) {
-    if ($file['error'] != 0) {
+    if (!isset($file) || !is_array($file) || $file['error'] === UPLOAD_ERR_NO_FILE) {
         return "";
     }
-    $ext = strtolower(pathinfo($file['name'], PATHINFO_EXTENSION));
-    if (!in_array($ext, ['jpg', 'jpeg', 'png']) || $file['size'] > 2000000 || !getimagesize($file['tmp_name'])) {
-        die("File harus gambar JPG atau PNG, maksimal 2 MB");
+    if ($file['error'] !== UPLOAD_ERR_OK) {
+        die("Gagal mengunggah gambar (pastikan ukuran maksimal 2 MB).");
     }
-    $nama = time() . "_" . rand(1000, 9999) . "." . $ext;
-    move_uploaded_file($file['tmp_name'], __DIR__ . "/uploads/" . $nama);
+    $ext = strtolower(pathinfo($file['name'], PATHINFO_EXTENSION));
+    $info = @getimagesize($file['tmp_name']);
+    if (!in_array($ext, ['jpg', 'jpeg', 'png'], true) || $file['size'] > 2000000 || !$info || !in_array($info['mime'], ['image/jpeg', 'image/png'], true)) {
+        die("File harus berupa gambar JPG atau PNG dengan ukuran maksimal 2 MB.");
+    }
+    $dir = __DIR__ . "/uploads";
+    if (!is_dir($dir)) {
+        mkdir($dir, 0755, true);
+    }
+    $nama = time() . "_" . random_int(1000, 9999) . "." . $ext;
+    if (!move_uploaded_file($file['tmp_name'], $dir . "/" . $nama)) {
+        die("Gagal menyimpan file gambar ke server.");
+    }
     return $nama;
 }
 
@@ -65,7 +91,8 @@ function ikon($nama, $ukuran = 16) {
         'topi' => '<path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/>',
         'gambar' => '<rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>'
     ];
-    return '<svg class="ikon" width="' . $ukuran . '" height="' . $ukuran . '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' . $bentuk[$nama] . '</svg>';
+    $isi = isset($bentuk[$nama]) ? $bentuk[$nama] : '';
+    return '<svg class="ikon" width="' . (int)$ukuran . '" height="' . (int)$ukuran . '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' . $isi . '</svg>';
 }
 
 function chip_html($status) {
@@ -76,8 +103,8 @@ function chip_html($status) {
         'selesai' => ['SELESAI', 'chip-hijau'],
         'dibatalkan' => ['DIBATALKAN', 'chip-merah']
     ];
-    $c = $daftar[$status];
-    return '<span class="chip ' . $c[1] . '">' . $c[0] . '</span>';
+    $c = isset($daftar[$status]) ? $daftar[$status] : [strtoupper((string)$status), 'chip-biru'];
+    return '<span class="chip ' . $c[1] . '">' . h($c[0]) . '</span>';
 }
 
 function stepper($nama_langkah, $tahap) {

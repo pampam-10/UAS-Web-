@@ -28,6 +28,7 @@ $batas = $semua ? "" : "LIMIT 3";
 $ulasan = mysqli_query($koneksi, "SELECT l.*, p.nama_lengkap FROM ulasan l JOIN users p ON l.id_pemberi = p.id_user WHERE l.id_penerima = " . (int)$j['id_penyedia'] . " ORDER BY l.tgl_ulasan DESC $batas");
 
 $akhiran = ['per project' => '', 'per jam' => '/jam', 'per hari' => '/hari'];
+$tampil_modal = isset($_GET['pesan']) && !$milik_sendiri;
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -55,14 +56,14 @@ $akhiran = ['per project' => '', 'per jam' => '/jam', 'per hari' => '/hari'];
 
 <div class="kolom-utama">
 <?php if (count($foto) > 0) { ?>
-<img src="<?= $base ?>/uploads/<?= h($foto[0]) ?>" class="galeri-besar" alt="portofolio">
+<img id="galeri-utama" src="<?= $base ?>/uploads/<?= h($foto[0]) ?>" class="galeri-besar" alt="portofolio">
 <?php } else { ?>
 <div class="galeri-besar sampul-kosong"><?= ikon('gambar', 32) ?></div>
 <?php } ?>
 <?php if (count($foto) > 1) { ?>
 <div class="galeri-kecil">
-<?php foreach (array_slice($foto, 1, 4) as $nama_foto) { ?>
-<img src="<?= $base ?>/uploads/<?= h($nama_foto) ?>" alt="portofolio">
+<?php foreach (array_slice($foto, 0, 4) as $idx => $nama_foto) { ?>
+<img src="<?= $base ?>/uploads/<?= h($nama_foto) ?>" class="<?= $idx == 0 ? 'aktif' : '' ?>" onclick="document.getElementById('galeri-utama').src=this.src;document.querySelectorAll('.galeri-kecil img').forEach(function(e){e.classList.remove('aktif')});this.classList.add('aktif');" alt="portofolio">
 <?php } ?>
 </div>
 <?php } ?>
@@ -133,11 +134,7 @@ $akhiran = ['per project' => '', 'per jam' => '/jam', 'per hari' => '/hari'];
 <?php if ($milik_sendiri) { ?>
 <p class="kecil" style="text-align:center"><?= $j['status'] == 'aktif' ? 'Ini jasa milikmu. Pesanan masuk bisa kamu lihat di Transaksi Saya.' : 'Ini jasa milikmu. Jasa belum tampil di katalog sampai diverifikasi admin.' ?></p>
 <?php } else { ?>
-<form method="post" action="<?= $base ?>/proses/pesan_jasa.php" class="form" style="gap:12px;width:100%">
-<input type="hidden" name="id_jasa" value="<?= $id ?>">
-<textarea name="catatan" class="isian" placeholder="Tulis kebutuhanmu untuk penyedia" required></textarea>
-<button type="submit" class="tombol tombol-penuh">Pesan Jasa</button>
-</form>
+<a href="?id=<?= $id ?>&pesan=1" class="tombol tombol-penuh">Pesan Jasa</a>
 <p class="kecil" style="text-align:center">Pembayaran dilakukan langsung dengan penyedia. Nomor WhatsApp tampil setelah pesanan diterima.</p>
 <?php } ?>
 
@@ -169,6 +166,33 @@ $akhiran = ['per project' => '', 'per jam' => '/jam', 'per hari' => '/hari'];
 </div>
 </main>
 <?php include '../../layout/footer.php'; ?>
+
+<?php if ($tampil_modal) { ?>
+<a href="?id=<?= $id ?>" class="lapisan"></a>
+<div class="modal">
+<div class="modal-kepala">
+<h2>Pesan Jasa</h2>
+<a href="?id=<?= $id ?>" title="Tutup"><?= ikon('silang', 20) ?></a>
+</div>
+<p class="sub"><?= h($j['nama_jasa']) ?> · oleh <?= h($j['nama_lengkap']) ?></p>
+<form method="post" action="<?= $base ?>/proses/pesan_jasa.php" class="form" style="gap:16px">
+<input type="hidden" name="id_jasa" value="<?= $id ?>">
+<div class="kolom">
+<label>Catatan kebutuhan</label>
+<textarea name="catatan" class="isian" placeholder="Jelaskan detail pekerjaan, tenggat waktu, atau tautan bahan..." required></textarea>
+</div>
+<div class="info biru">
+<?= ikon('perisai', 18) ?>
+<p>Pembayaran dilakukan langsung dengan penyedia. Nomor WhatsApp tampil di halaman Transaksi Saya setelah pesanan diterima.</p>
+</div>
+<div class="tombol-baris">
+<a href="?id=<?= $id ?>" class="tombol tombol-kedua">Batal</a>
+<button type="submit" class="tombol">Kirim Pesanan</button>
+</div>
+</form>
+</div>
+<?php } ?>
+
 </div>
 </body>
 </html>
